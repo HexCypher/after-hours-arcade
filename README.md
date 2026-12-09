@@ -1,0 +1,46 @@
+# After Hours Arcade
+
+A browser-based retro arcade and portfolio for independent game projects. The landing page includes two interactive cabinets, a lounge, a vending machine, and an expansion bay. The cabinets open standalone project placeholders. Each placeholder links back to the arcade.
+
+## Run locally
+
+From the project root, serve the files over HTTP:
+
+```sh
+python3 -m http.server 3000
+```
+
+Visit `http://localhost:3000/`. The game entries also work when opened directly at `/games/whiplash/` and `/games/cat-lady/`. Select a room object with a mouse or touch, or use Tab and Enter. The lineup offers direct launch links and optional project details. Escape closes the details panel.
+
+## Host on GitHub Pages
+
+Select GitHub Actions as the Pages source for this repository. The included workflow deploys static site files on pushes to `main` and supports manual deployment. The root includes `.nojekyll` and uses relative paths, including the return links, so the same files work at a project subpath. No build step, service credentials, or backend are required.
+
+## Architecture
+
+| System | Files | Responsibility |
+| --- | --- | --- |
+| Environment | `src/environment.js` | Renders the room artwork, positions accessible hotspots, and defines the initial room objects. |
+| Input | `src/input.js` | Converts native mouse, touchscreen, and keyboard activation into action objects. A future controller adapter can produce the same action objects. |
+| Game registry and launch | `src/registry.js`, `games/*/index.html` | Defines game metadata and generates ordinary links to separate entry pages. |
+| Assets | `src/assets.js`, `assets/` | Resolves artwork URLs and logs load failures. Runtime artwork uses WebP. |
+| Procedural generation | `src/procedural.js` | Places seeded ambient lights within the ceiling strip. Reduced-motion preferences disable light animation. |
+| State and persistence | `src/state.js` | Stores the last launched cabinet in versioned local storage. Invalid or inaccessible storage falls back to defaults. |
+| Shared UI | `src/ui.js`, `src/style.css` | Renders the lineup, project information, and room-object panels. |
+| Application assembly | `src/main.js` | Connects input actions, rendering, and state. |
+
+## Add a game
+
+1. Add a directory under `games/` with an independent HTML entry page and any game-specific files. Include a return link to the arcade.
+2. Add its entry to `src/registry.js`. Set its unique ID, title, subtitle, genre, status, relative entry URL, thumbnail, and accent theme. Add cabinet bounds if it has a place in the room.
+3. If the project has portfolio information, include its description, architecture, technologies, development history, or an HTTP(S) source code link. Empty fields are omitted.
+
+Cabinet bounds use percentages of the room artwork. Update the artwork and registry bounds together when adding a cabinet to this room. The lineup also supports registry entries without a physical cabinet.
+
+## Design decisions and future development
+
+The first room uses a single illustrated backdrop with native interactive controls over it. This keeps the landing page small and allows later rooms or an explorable renderer to use the same registry and action interface. The atmosphere uses constrained, deterministic light placement. Furniture and expansion objects have their own room definitions.
+
+Games run through static URLs and have no dependency on the arcade runtime. Each placeholder keeps its styles and artwork in its own directory. Their architectures can diverge as game development begins. Portfolio metadata is optional and opens on demand.
+
+Add movement and avatars when the room needs them. If the world expands, move room art and object definitions into room-specific data. NPC behavior, events, multiplayer, durable profiles, achievements, and cartoon animation can each introduce their own state and lifecycle as requirements emerge. Browser storage currently contains only one preference. No cross-device or cross-game storage contract is assumed.

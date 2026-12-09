@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1a">
+  <meta name="description" content="Explore an after-hours arcade and a growing collection of indie game projects.">
+  <title>After Hours Arcade</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="wordmark" href="./"><span class="brand-icon" aria-hidden="true">▦</span> AFTER HOURS<span class="wordmark-accent"> ARCADE</span></a>
+      <nav aria-label="Main navigation"><a class="current" href="./" aria-current="page">The Arcade</a><button id="about" type="button">About</button></nav>
+      <span class="online"><i></i> OPEN 24/7</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span></span> THE VIRTUAL ARCADE</p>
+      <h1 id="page-title">After Hours<span>.</span></h1>
+      <p class="lede">A late-night hangout for games, experiments, and work in progress.</p>
+    </section>
+
+    <section class="room" aria-labelledby="room-title">
+      <div class="room-bar">
+        <h2 id="room-title"><span class="room-icon" aria-hidden="true">▦</span> ARCADE FLOOR</h2>
+        <span id="room-count"></span>
+      </div>
+      <div id="floor" class="floor"></div>
+      <div class="room-footer">
+        <span><b class="prompt-icon" aria-hidden="true">↖</b> Select a cabinet or explore the room</span>
+        <span class="key-guide"><kbd>Tab</kbd> Navigate <kbd>Enter</kbd> Select</span>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-title"><h2 id="catalog-title">Game lineup</h2><span id="lineup-count"></span></div>
+      <div id="lineup" class="lineup"></div>
+    </section>
+    <noscript>JavaScript is required to explore the arcade. Visit <a href="games/whiplash/">Whiplash</a> or <a href="games/cat-lady/">Cat Lady</a> directly.</noscript>
+    <p id="startup-error" role="alert" hidden>The arcade couldn’t load. Try refreshing the page.</p>
+  </main>
+  <footer class="site-footer"><span>AFTER HOURS ARCADE</span><span>An evolving collection of indie game projects.</span></footer>
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="dialog-top"><p class="eyebrow" id="detail-label"></p><form method="dialog"><button type="submit" aria-label="Close panel" autofocus>×</button></form></div>
+    <h2 id="detail-title"></h2>
+    <div id="detail-body"></div>
+  </dialog>
+  <script type="module">
+    import('./src/main.js').catch(error => {
+      console.error('[arcade] Startup failed', error);
+      document.querySelector('#startup-error').hidden = false;
+    });
+  </script>
+</body>
+</html>

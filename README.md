@@ -1,6 +1,6 @@
 # After Hours Arcade
 
-A browser-based retro arcade and portfolio for independent game projects. The landing page includes three interactive cabinets, a lounge, a vending machine, and an expansion bay. Vesper and Cat Lady are playable; Whiplash opens a project placeholder. Each game page links back to the arcade.
+A browser-based retro arcade and portfolio for independent game projects. The landing page includes three interactive cabinets, a lounge, a vending machine, and an expansion bay. Vesper, Cat Lady, and Whiplash are playable. Each game page links back to the arcade.
 
 ## Run locally
 
@@ -44,6 +44,12 @@ The first room uses a single illustrated backdrop with native interactive contro
 Games run through static URLs and have no dependency on the arcade runtime. Each game keeps its styles and artwork in its own directory. Portfolio metadata is optional and opens on demand.
 
 Add movement and avatars when the room needs them. If the world expands, move room art and object definitions into room-specific data. NPC behavior, events, multiplayer, durable profiles, achievements, and cartoon animation can each introduce their own state and lifecycle as requirements emerge. The arcade stores its last-opened cabinet; individual games maintain their own save keys. No cross-device or cross-game storage contract is assumed.
+
+## Whiplash: Big Rig Edition
+
+The Whiplash cabinet opens a portrait highway combat racer at `games/whiplash/`. Drive an old blue Kenworth sleeper tractor with a floating joystick and touchscreen weapon/boost buttons. Race five rivals across three unlockable routes, then spend winnings on repairs, engine/grip/armor upgrades, and weapons. Progress saves in this browser. The self-contained `games/whiplash/play.html` also opens directly from disk.
+
+Run `node --test games/whiplash/tests/*.test.mjs` for the simulation and progression checks. Regenerate the offline export with `node games/whiplash/build-standalone.mjs` after changing the source. See [the Whiplash README](games/whiplash/README.md) for controls, save behavior, and architecture.
 
 ## Vesper: The Black Bell
 

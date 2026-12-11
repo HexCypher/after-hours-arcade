@@ -44,7 +44,7 @@ for (const game of games) {
   const entry = path.resolve(root, game.entry, 'index.html');
   assert.match(await fs.readFile(entry, 'utf8'), /href=["']\.\.\/\.\.\/(?:index\.html)?["']/, `${game.title} needs a return link`);
 }
-for (const id of ['vesper', 'cat-lady']) {
+for (const id of ['vesper', 'cat-lady', 'whiplash']) {
   assert(games.find(game => game.id === id)?.status.includes('Playable'), `${id} must be playable`);
 }
 

@@ -2,30 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101c29">
+  <meta name="description" content="Whiplash: big-rig highway combat. Race a blue sleeper tractor, fight for road space, and build your rig at the truck stop.">
   <title>Whiplash – Big Rig Edition</title>
-  <style>
-    :root { color-scheme: dark; --accent: #ff69bd; background: #100d19; color: #f7f2ff; font: 16px system-ui, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-    main { width: min(530px, 100%); padding: clamp(21px, 6vw, 44px); background: #1a1427; border: 1px solid #352a46; border-radius: 14px; }
-    h1 { margin: 3px 0; font-size: clamp(42px, 10vw, 76px); letter-spacing: -.075em; line-height: 1; }
-    p { color: #b4a8c6; }
-    h1 span, .eyebrow, a { color: var(--accent); }
-    .eyebrow { margin: 0 0 12px; font: bold 12px monospace; letter-spacing: .1em; }
-    .game-art { display: block; width: 100%; max-height: 220px; object-fit: cover; margin: 21px 0; border-radius: 7px; }
-    a { display: inline-flex; align-items: center; min-height: 44px; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  </style>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main>
-    <p class="eyebrow">IN DEVELOPMENT</p>
-    <h1>Whiplash<span>.</span></h1>
-    <p class="lede">Big Rig Edition</p>
-    <img class="game-art" src="./preview.webp" alt="">
-    <p>This cabinet is reserved for a game in development.</p>
-    <a class="action" href="../../">← Return to the arcade</a>
+  <main id="app" aria-label="Whiplash mobile racing game">
+    <canvas id="road" aria-label="Highway race with your blue tractor and rival drivers"></canvas>
+    <div id="race-ui" hidden>
+      <header class="race-top"><button id="pause" class="icon-button" aria-label="Pause race">Ⅱ</button><div class="route-heading"><span class="eyebrow">OUTLAW CIRCUIT</span><strong id="route-name">Dry County Run</strong></div><button id="sound" class="icon-button" aria-label="Turn sound on" aria-pressed="false">SFX</button></header>
+      <div class="race-stats"><div><span class="eyebrow">RIG CONDITION</span><div id="health-meter" class="health-track" role="meter" aria-label="Rig condition" aria-valuemin="0" aria-valuemax="100"><span id="health-fill"></span></div></div><div class="position"><strong id="position">6</strong><span>/ 6</span></div></div>
+      <div class="distance-track"><span id="distance-fill"></span></div>
+      <div id="race-message" role="status" aria-live="polite"></div>
+      <div class="speed"><strong id="speed">0</strong><span>MPH</span><small id="remaining">2.8 MI TO GO</small></div>
+      <div id="drive-zone" aria-hidden="true"><div id="stick"><div id="stick-thumb"></div></div><span id="stick-hint">DRAG TO STEER<br>PULL BACK TO BRAKE</span></div>
+      <div class="actions"><button id="weapon-select" class="weapon-select" aria-label="Change equipped weapon">OIL SLICK</button><button id="fire" class="action-button fire"><span id="weapon-icon" aria-hidden="true">✦</span><strong id="fire-label">DROP OIL</strong><small id="ammo">3 LEFT</small></button><button id="boost" class="action-button boost"><span aria-hidden="true">»</span><strong>BOOST</strong><small id="boost-label">100%</small></button></div>
+      <div id="countdown" aria-live="polite"></div>
+    </div>
+    <div id="menu-layer"></div><div id="toast" role="status" aria-live="polite"></div>
+    <noscript><div class="noscript">Whiplash needs JavaScript to run. <a href="../../">Return to arcade</a></div></noscript>
   </main>
+  <script type="module" src="./src/game.js"></script>
 </body>
 </html>

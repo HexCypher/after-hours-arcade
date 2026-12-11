@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101c29">
+  <meta name="description" content="Whiplash: big-rig highway combat. Race a blue sleeper tractor, fight for road space, and build your rig at the truck stop.">
+  <title>Whiplash – Big Rig Edition</title>
+  <style>
+:root{color-scheme:dark;font-family:Barlow,system-ui,sans-serif;background:#091018;color:#f4e6cc;--gold:#f3b963;--muted:#9aadb4;--panel:#152430;--line:#32404a;--mint:#85c6b3;--red:#e57358;font-synthesis:none}
+*{box-sizing:border-box}html,body{height:100%;width:100%}body{margin:0;overflow:hidden;overscroll-behavior:none}button,a,input{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #f3b963;outline-offset:4px}button:disabled{opacity:.42;cursor:default}button{touch-action:manipulation}button,a{min-height:44px}a{color:inherit}button:active:not(:disabled){transform:translateY(2px)}[hidden]{display:none!important}
+#app{height:100vh;height:100dvh;width:100%;max-width:500px;margin:auto;position:relative;overflow:clip;isolation:isolate;background:#101c29}#road{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}#race-ui{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#101c29a6,transparent 26%,transparent 64%,#09131fc9)}#race-ui button{pointer-events:auto}.race-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 9px}.icon-button{width:44px;height:44px;border:1px solid #74858c70;background:#101c29c9;border-radius:6px;font-size:14px;font-weight:700}.route-heading{flex:1;text-align:center}.eyebrow{display:block;font-size:11px;letter-spacing:2px;font-weight:700;color:var(--gold)}.route-heading strong{display:block;font:600 21px 'Barlow Condensed',Impact,sans-serif;letter-spacing:.3px}.race-stats{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:0 22px}.race-stats>div:first-child{flex:1;max-width:190px}.race-stats .eyebrow{font-size:10px;color:#c3cec9;letter-spacing:1.4px}.health-track{height:8px;margin-top:7px;background:#111f2c}.health-track span{height:100%;display:block;background:var(--mint);transition:width .12s linear}.position{display:flex;align-items:baseline;gap:4px}.position strong{font:800 36px 'Barlow Condensed',Impact,sans-serif}.position span{color:#b5c4c4;font-size:14px}.distance-track{height:3px;background:#d9e2d126;margin:12px 22px}.distance-track span{display:block;height:100%;width:0;background:var(--gold)}#race-message{position:absolute;top:29%;left:20px;right:20px;text-align:center;font:700 21px 'Barlow Condensed',Impact,sans-serif;letter-spacing:1px;text-shadow:0 2px 3px #111}#countdown{position:absolute;left:0;right:0;top:35%;text-align:center;font:900 88px 'Barlow Condensed',Impact,sans-serif;color:var(--gold);text-shadow:4px 4px #112635}.speed{position:absolute;left:24px;bottom:calc(216px + env(safe-area-inset-bottom));display:flex;align-items:baseline;gap:6px;text-shadow:0 2px #14232c}.speed strong{font:800 42px 'Barlow Condensed',Impact,sans-serif}.speed>span{font-size:12px;color:#d2dcd5;font-weight:600}.speed small{position:absolute;left:0;bottom:-15px;font-size:10px;white-space:nowrap;letter-spacing:1px;color:#d1d9cf}
+#drive-zone{position:absolute;left:0;bottom:0;width:61%;height:48%;pointer-events:auto;touch-action:none;user-select:none}#stick{position:absolute;width:112px;height:112px;left:27px;bottom:calc(70px + env(safe-area-inset-bottom));border:1px solid #d3e4de3d;border-radius:50%;background:#a0bbc00d;display:grid;place-items:center;pointer-events:none}#stick:before,#stick:after{content:'';position:absolute;background:#d3e4de20}#stick:before{width:1px;height:88px}#stick:after{height:1px;width:88px}#stick-thumb{width:42px;height:42px;border-radius:50%;background:#9fbcb744;border:1px solid #c1d2c763;box-shadow:inset 0 0 10px #dae4d218}#drive-zone.engaged #stick{border-color:#c5d7ce70;background:#0d243b5c}#drive-zone.engaged #stick-thumb{background:#e4c48a94;border-color:#eed6a3}#drive-zone.engaged #stick-hint{opacity:0}#stick-hint{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:26px;color:#b7c9c6;font-size:10px;letter-spacing:1px;line-height:1.6;pointer-events:none}.actions{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));right:22px;display:flex;flex-direction:column;align-items:center;gap:10px}.action-button{border-radius:50%;width:82px;height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #e1a65b8f;box-shadow:inset 0 0 20px #e2a5590a;background:#1b2434ed;color:#f5ca82;touch-action:none;user-select:none}.action-button>span{font-size:24px;line-height:22px}.action-button strong{font-size:11px;letter-spacing:.4px}.action-button small{font-size:9px;margin-top:3px;color:#d6c5ab}.action-button.boost{background:#1c3b46e6;border-color:#88c7bd82;color:#9fdfcf}.weapon-select{background:#101f2ed9;border:1px solid #76868770;border-radius:4px;font-size:10px;padding:7px 9px;min-height:44px;letter-spacing:1px}.actions .boost.active{background:#56766e}
+#menu-layer{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:linear-gradient(#07121a30,#0815203b 27%,#09141fe8 62%,#0a1521 90%);padding:calc(24px + env(safe-area-inset-top)) 26px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;scrollbar-width:thin}#menu-layer:empty{display:none}.menu-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand-small{font:800 14px 'Barlow Condensed',Impact,sans-serif;letter-spacing:2px}.version{font-size:10px;letter-spacing:1px;color:#c7d0c6}.title-screen{min-height:100%;display:flex;flex-direction:column}.title-lockup{text-align:center;margin-top:25px;text-shadow:3px 4px #0c2534}.title-lockup .eyebrow{font-size:10px;letter-spacing:4px;color:#d3ddd0}.title-lockup h1{font:900 clamp(54px,15.5vw,80px)/.95 'Barlow Condensed',Impact,sans-serif;font-style:italic;letter-spacing:-2px;margin:7px 0;color:#f2c477;transform:skew(-4deg)}.title-lockup p{font:600 17px 'Barlow Condensed',Impact,sans-serif;letter-spacing:6px;margin:8px 0;color:#e6ded1}.title-bottom{margin-top:auto;padding-top:140px}.rig-tag{display:flex;align-items:center;gap:10px;margin-bottom:15px}.rig-tag:before{content:'';width:26px;height:2px;background:var(--gold)}.rig-tag span{font-size:11px;letter-spacing:1.5px;color:#d3d8cb}.title-bottom h2{font:600 27px 'Barlow Condensed',Impact,sans-serif;margin:0 0 7px}.title-bottom>p{font-size:14px;line-height:1.5;color:#afc0c0;margin:0 0 23px;max-width:340px}.primary,.secondary{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;gap:8px;border-radius:5px;font-weight:700;font-size:15px;letter-spacing:.7px;text-decoration:none;padding:13px 16px}.primary{border:1px solid #ffcf82;background:var(--gold);color:#1c2931;box-shadow:0 4px 0 #926c3f}.secondary{border:1px solid #63737777;background:#182834db;color:#dce2d5;margin-top:12px}.menu-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}.text-link,.text-button{display:inline-flex;align-items:center;background:none;border:none;padding:0;text-decoration:none;color:#a6b8bc;font-size:12px}.text-button{min-height:44px}.menu-foot small{font-size:10px;color:#80979f}.page-screen{min-height:100%;display:flex;flex-direction:column}.page-screen h1{font:700 43px/1 'Barlow Condensed',Impact,sans-serif;margin:22px 0 10px}.page-screen .intro{font-size:14px;line-height:1.5;color:#b5c5c6;margin:0 0 22px}.wallet{font:700 22px 'Barlow Condensed',Impact,sans-serif;color:var(--gold)}.opaque{background:linear-gradient(#122532f5,#0c1926fa)!important}.back{font-size:12px;border:1px solid #64768177;border-radius:4px;background:#162a39;padding:8px 12px;min-height:44px}.route-card{width:100%;display:block;text-align:left;border:1px solid #58666b;background:linear-gradient(110deg,#233c49,#172a39);border-radius:6px;padding:18px;margin-bottom:12px}.route-card.selected{border-color:var(--gold)}.route-card .route-meta{display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:1.4px;color:#b6c5be}.route-card strong{display:block;font:600 29px 'Barlow Condensed',Impact,sans-serif;margin:6px 0}.route-card p{margin:4px 0 0;font-size:13px;line-height:1.4;color:#b7c4c3}.route-card .route-state{display:block;color:var(--gold);margin-top:13px;font-size:12px;font-weight:600}.bottom-action{margin-top:auto;padding-top:20px}.help-rows{margin:8px 0 22px}.help-row{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid #81958d29}.help-symbol{display:grid;place-items:center;border:1px solid #95b3af5c;border-radius:50%;height:44px;color:var(--gold);font-size:21px}.help-row strong{font-size:16px}.help-row p{font-size:14px;color:#b3c4c5;line-height:1.5;margin:5px 0 0}.shop-rig{display:flex;align-items:center;gap:15px;background:#243845;padding:17px;border-radius:6px;margin:7px 0 20px}.shop-rig .swatch{width:9px;align-self:stretch;background:#5c89b1}.shop-rig strong{display:block;font:600 24px 'Barlow Condensed',Impact,sans-serif}.shop-rig p{font-size:12px;color:#becdca;margin:4px 0}.shop-heading{font-size:11px;letter-spacing:2px;color:var(--gold);margin:7px 0}.shop-item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #78908d30}.shop-item strong{font-size:16px}.shop-item p{font-size:12px;line-height:1.5;color:#a5bbbd;margin:4px 0}.shop-item button{border:1px solid #b18e57;background:#b78b4020;border-radius:4px;color:#f1c781;font-size:13px;font-weight:600;padding:10px 13px;min-width:83px}.level-dots{display:flex;gap:4px;margin-top:8px}.level-dots span{width:23px;height:3px;background:#435561}.level-dots span.owned{background:var(--mint)}.shop-links{margin-top:18px}.results-icon{font:900 88px 'Barlow Condensed',Impact,sans-serif;color:var(--gold);margin-top:18px;line-height:1}.results-icon small{font-size:24px;color:#acbdbb}.result-lines{margin:18px 0}.result-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #78908d30;font-size:14px;color:#b5c7c6}.result-line strong{color:#f4e6cc}.result-total{display:flex;justify-content:space-between;align-items:center;padding:16px 0;color:var(--gold);font-size:14px}.result-total strong{font:700 37px 'Barlow Condensed',Impact,sans-serif}.save-note{font-size:11px!important;color:#99b0b5!important;line-height:1.5;margin-top:16px!important}.pause-panel{margin:auto 0;padding:28px 0}.pause-panel h1{font:700 48px 'Barlow Condensed',Impact,sans-serif;margin:12px 0}.pause-panel p{font-size:14px;color:#bac8c5;line-height:1.6}.noscript{position:absolute;padding:30px;background:#132532;inset:0}#toast{position:absolute;left:20px;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));padding:13px 16px;border:1px solid #ae9b6e;background:#182d3af5;color:#f1dab0;font-size:13px;line-height:1.4;z-index:12;pointer-events:none;transform:translateY(130px);transition:transform .2s}
+#menu-layer>section,.page-screen>*,.title-screen>*{flex-shrink:0}.route-card{flex:none}
+#toast.visible{transform:translateY(0)}@media(min-width:600px){#app{box-shadow:0 0 90px #0008;border-left:1px solid #28343b;border-right:1px solid #28343b}.title-lockup h1{font-size:80px}}@media(max-height:670px){.title-lockup{margin-top:15px}.title-lockup h1{font-size:60px}.title-bottom{padding-top:75px}.title-bottom>p{margin-bottom:15px}.title-bottom h2{font-size:24px}.menu-foot{margin-top:9px}.actions{gap:6px;bottom:15px}.action-button{height:70px;width:70px}.speed{bottom:190px}#stick{bottom:64px}#stick-hint{bottom:20px}.race-top{padding-top:8px}.distance-track{margin-top:7px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+  <main id="app" aria-label="Whiplash mobile racing game">
+    <canvas id="road" aria-label="Highway race with your blue tractor and rival drivers"></canvas>
+    <div id="race-ui" hidden>
+      <header class="race-top"><button id="pause" class="icon-button" aria-label="Pause race">Ⅱ</button><div class="route-heading"><span class="eyebrow">OUTLAW CIRCUIT</span><strong id="route-name">Dry County Run</strong></div><button id="sound" class="icon-button" aria-label="Turn sound on" aria-pressed="false">SFX</button></header>
+      <div class="race-stats"><div><span class="eyebrow">RIG CONDITION</span><div id="health-meter" class="health-track" role="meter" aria-label="Rig condition" aria-valuemin="0" aria-valuemax="100"><span id="health-fill"></span></div></div><div class="position"><strong id="position">6</strong><span>/ 6</span></div></div>
+      <div class="distance-track"><span id="distance-fill"></span></div>
+      <div id="race-message" role="status" aria-live="polite"></div>
+      <div class="speed"><strong id="speed">0</strong><span>MPH</span><small id="remaining">2.8 MI TO GO</small></div>
+      <div id="drive-zone" aria-hidden="true"><div id="stick"><div id="stick-thumb"></div></div><span id="stick-hint">DRAG TO STEER<br>PULL BACK TO BRAKE</span></div>
+      <div class="actions"><button id="weapon-select" class="weapon-select" aria-label="Change equipped weapon">OIL SLICK</button><button id="fire" class="action-button fire"><span id="weapon-icon" aria-hidden="true">✦</span><strong id="fire-label">DROP OIL</strong><small id="ammo">3 LEFT</small></button><button id="boost" class="action-button boost"><span aria-hidden="true">»</span><strong>BOOST</strong><small id="boost-label">100%</small></button></div>
+      <div id="countdown" aria-live="polite"></div>
+    </div>
+    <div id="menu-layer"></div><div id="toast" role="status" aria-live="polite"></div>
+    <noscript><div class="noscript">Whiplash needs JavaScript to run. <a href="../../index.html">Return to arcade</a></div></noscript>
+  </main>
+  <script type="module">
+const VERSION=1;
+const LANES=[-1.5,-.5,.5,1.5];
+const ROUTES=[
+  {id:'dry-county',name:'Dry County Run',tag:'ARIZONA · LATE AFTERNOON',description:'Open desert. Long straights. A rough introduction to the circuit.',length:4600,difficulty:1,cost:0,theme:'desert',reward:420},
+  {id:'red-rock',name:'Red Rock Revenge',tag:'CANYON COUNTRY · SUNSET',description:'Sweeping bends, faster rivals, and very little forgiveness.',length:5400,difficulty:1.35,cost:650,theme:'sunset',reward:650},
+  {id:'midnight',name:'Midnight Freight',tag:'BORDER HIGHWAY · AFTER DARK',description:'Neon truck stops and the meanest drivers on the road.',length:6200,difficulty:1.7,cost:1200,theme:'night',reward:900},
+];
+const UPGRADES={engine:{name:'Engine tune',description:'Higher top speed and stronger acceleration.',cost:300},tires:{name:'Road grip',description:'Sharper steering and quicker recovery from a shove.',cost:250},armor:{name:'Steel reinforcement',description:'Takes the sting out of collisions and weapons.',cost:325}};
+const WEAPONS={oil:{name:'Oil slick',action:'DROP OIL',ammo:4,cost:0},bolts:{name:'Bolt cannon',action:'FIRE BOLTS',ammo:7,cost:450},smoke:{name:'Smoke screen',action:'SMOKE',ammo:3,cost:350}};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function newProfile(){return{version:VERSION,money:250,condition:100,upgrades:{engine:0,tires:0,armor:0},weapons:['oil'],equipped:'oil',routes:[0],completed:[],races:0,best:{},sound:false,tutorial:false};}
+function restoreProfile(raw){
+  const p=newProfile();if(!raw||raw.version!==VERSION)return p;
+  const integer=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
+  if(!integer(raw.money,10000000)||!Number.isFinite(raw.condition)||raw.condition<0||raw.condition>100)return p;
+  if(!raw.upgrades||Object.keys(UPGRADES).some(k=>!integer(raw.upgrades[k],3)))return p;
+  if(!Array.isArray(raw.weapons)||raw.weapons.some(w=>!Object.hasOwn(WEAPONS,w))||!raw.weapons.includes('oil'))return p;
+  if(!Array.isArray(raw.routes)||raw.routes.some(r=>!integer(r,2))||!raw.routes.includes(0))return p;
+  p.money=raw.money;p.condition=raw.condition;p.upgrades=Object.fromEntries(Object.keys(UPGRADES).map(k=>[k,raw.upgrades[k]]));p.weapons=[...new Set(raw.weapons)];p.equipped=p.weapons.includes(raw.equipped)?raw.equipped:'oil';p.routes=[...new Set(raw.routes)];
+  p.completed=Array.isArray(raw.completed)?[...new Set(raw.completed.filter(v=>integer(v,2)))]:[];p.races=integer(raw.races,1000000)?raw.races:0;
+  for(const r of ROUTES)if(integer(raw.best?.[r.id],6)&&raw.best[r.id]>0)p.best[r.id]=raw.best[r.id];
+  p.sound=raw.sound===true;p.tutorial=raw.tutorial===true;return p;
+}
+function price(p,type,key){if(type==='repair')return Math.ceil((100-p.condition)*2);if(type==='upgrade')return Object.hasOwn(UPGRADES,key)?UPGRADES[key].cost*(p.upgrades[key]+1):Infinity;if(type==='weapon')return Object.hasOwn(WEAPONS,key)?WEAPONS[key].cost:Infinity;if(type==='route')return ROUTES[key]?.cost??Infinity;return Infinity;}
+function purchase(p,type,key){
+  const cost=price(p,type,key);if(!Number.isFinite(cost)||cost>p.money||cost<=0)return false;
+  if(type==='upgrade'){if(p.upgrades[key]>=3)return false;p.upgrades[key]++;}
+  else if(type==='weapon'){if(p.weapons.includes(key))return false;p.weapons.push(key);p.equipped=key;}
+  else if(type==='route'){if(p.routes.includes(Number(key))||!p.completed.includes(Number(key)-1))return false;p.routes.push(Number(key));}
+  else if(type==='repair')p.condition=100;else return false;
+  p.money-=cost;return true;
+}
+function random(r){r.seed=(Math.imul(r.seed,1664525)+1013904223)>>>0;return r.seed/4294967296;}
+function roadCurve(z,route=0){return Math.sin(z/440)*(.28+route*.13)+Math.sin(z/930)*.16;}
+function createRace(profile,routeIndex=0,seed=Date.now()){
+  const route=ROUTES[routeIndex]??ROUTES[0],names=['IRON MAE','DUSTY','SIDEWINDER','BIG TEX','GHOST'];
+  const r={routeIndex:ROUTES.indexOf(route),route,seed:seed>>>0,status:'countdown',countdown:3,time:0,distance:0,speed:0,x:-.5,vx:0,hp:Math.max(55,profile.condition),boost:100,boosting:false,weapon:profile.equipped,ammo:Object.fromEntries(profile.weapons.map(w=>[w,WEAPONS[w].ammo])),upgrades:{...profile.upgrades},weapons:[...profile.weapons],actors:[],hazards:[],projectiles:[],particles:[],events:[],spawnIn:1.5,cooldown:0,hitTimer:0,slow:0,smoke:0,flash:0,message:'',messageTime:0,overtakes:0,nearMisses:0,takedowns:0,result:null,paid:false,nextId:10};
+  names.forEach((name,i)=>r.actors.push({id:i,name,kind:'rival',style:['rammer','blocker','gunner','rammer','blocker'][i],x:LANES[i%4],z:20+i*24,speed:0,base:31+i*.4+route.difficulty*1.2,maxHp:65,hp:65,attack:4+i*2,hitTimer:0,disabled:0,passed:false,finishedAt:null,color:i%5}));
+  return r;
+}
+function event(r,text,type='info'){r.message=text;r.messageTime=2.2;r.events.push({type,text});}
+function particle(r,x,z,type){for(let i=0;i<5;i++)r.particles.push({x:x+(random(r)-.5)*.2,z:z+(random(r)-.5)*4,life:.4+random(r)*.4,type});}
+function useWeapon(r){
+  if(r.status!=='racing'||r.cooldown>0||!(r.ammo[r.weapon]>0))return false;
+  r.ammo[r.weapon]--;r.cooldown=r.weapon==='bolts'?.42:1.5;
+  if(r.weapon==='oil'){r.hazards.push({x:r.x,z:r.distance-9,type:'oil',owner:'player',life:12,used:[]});event(r,'OIL DOWN','weapon');}
+  if(r.weapon==='bolts'){r.projectiles.push({x:r.x,z:r.distance+10,speed:110,owner:'player',life:2});event(r,'BOLT CANNON','weapon');}
+  if(r.weapon==='smoke'){r.smoke=5;r.hazards.push({x:r.x,z:r.distance-10,type:'smoke',owner:'player',life:5,used:[]});event(r,'SMOKE SCREEN','weapon');}
+  return true;
+}
+function cycleWeapon(r){const index=r.weapons.indexOf(r.weapon);r.weapon=r.weapons[(index+1)%r.weapons.length];return r.weapon;}
+function racePosition(r){return 1+r.actors.filter(a=>a.kind==='rival'&&(a.finishedAt!==null||a.z>r.distance)).length;}
+function hurtPlayer(r,amount,push=0){if(r.hitTimer>0)return;r.hp=Math.max(0,r.hp-amount*(1-r.upgrades.armor*.17));r.vx+=push;r.speed*=.88;r.hitTimer=.85;r.flash=.22;particle(r,r.x,r.distance,'spark');r.events.push({type:'hit'});}
+function hurtRival(r,a,amount){if(a.hp<=0)return;a.hp-=amount;a.hitTimer=.65;particle(r,a.x,a.z,'spark');if(a.hp<=0){a.disabled=5;a.speed=8;r.takedowns++;event(r,`${a.name} SPUN OUT`,'takedown');}}
+function stepRace(r,input,dt){
+  if(!['countdown','racing'].includes(r.status))return;
+  dt=clamp(Number.isFinite(dt)?dt:0,0,.05);if(r.status==='countdown'){r.countdown-=dt;if(r.countdown<=0){r.status='racing';event(r,'KEEP IT IN ONE PIECE');}return;}
+  r.time+=dt;r.cooldown=Math.max(0,r.cooldown-dt);r.hitTimer=Math.max(0,r.hitTimer-dt);r.flash=Math.max(0,r.flash-dt);r.slow=Math.max(0,r.slow-dt);r.smoke=Math.max(0,r.smoke-dt);r.messageTime=Math.max(0,r.messageTime-dt);
+  const steering=clamp(Number(input.x)||0,-1,1),brake=clamp(Number(input.brake)||0,0,1),offroad=Math.abs(r.x)>1.96;
+  r.boosting=!!input.boost&&r.boost>1&&!offroad&&brake<.3;
+  const top=35+r.upgrades.engine*3.3,target=(top+(r.boosting?16:0))*(1-brake*.78)*(offroad?.55:1)*(r.slow>0?.67:1);
+  r.speed+=(target-r.speed)*dt*(target>r.speed?.48+r.upgrades.engine*.055:1.7);
+  r.boost=clamp(r.boost+dt*(r.boosting?-29:5.5),0,100);
+  const grip=3.6+r.upgrades.tires*.8;
+  r.vx+=(steering*(1.8+r.upgrades.tires*.17)*(0.35+r.speed/55)-r.vx)*dt*grip;
+  r.x=clamp(r.x+r.vx*dt-roadCurve(r.distance,r.routeIndex)*r.speed*.0017*dt,-2.65,2.65);
+  if(offroad){r.hp=Math.max(0,r.hp-dt*(Math.abs(r.x)>2.4?3.5:1.3));if(r.messageTime===0)event(r,'SHOULDER — GET BACK ON THE ROAD');}
+  r.distance+=r.speed*dt;
+  if(input.fire)useWeapon(r);
+  for(const a of r.actors){
+    a.hitTimer=Math.max(0,a.hitTimer-dt);a.disabled=Math.max(0,a.disabled-dt);const dz=a.z-r.distance;
+    if(a.kind==='rival'){
+      if(a.finishedAt!==null){a.z+=a.speed*dt;continue;}
+      if(a.hp<=0&&a.disabled===0)a.hp=45;
+      a.attack-=dt;
+      let laneTarget=LANES[a.id%4],aiSpeed=a.base+Math.sin(r.time*.45+a.id)*2;
+      if(a.disabled>0)aiSpeed=10;
+      else if(r.smoke<=0){
+        if(a.style==='blocker'&&dz>10&&dz<65){laneTarget=r.x;aiSpeed=r.speed+1;}
+        if(a.style==='rammer'&&Math.abs(dz)<23){laneTarget=r.x;aiSpeed=r.speed+(dz<0?4:-1.2);}
+        if(a.style==='gunner'&&dz>18&&dz<100&&a.attack<=0){r.hazards.push({x:a.x,z:a.z-8,type:'oil',owner:a.id,life:12,used:[]});a.attack=9+random(r)*4;event(r,`${a.name} DROPPED OIL`,'warning');}
+      }
+      a.x+=(clamp(laneTarget,-1.65,1.65)-a.x)*dt*(a.style==='rammer'?.9:.55)*r.route.difficulty;
+      a.speed+=(aiSpeed-a.speed)*dt*.6;
+      if(a.disabled>0)a.x=clamp(a.x+Math.sin(r.time*4+a.id)*dt*.5,-2.2,2.2);
+    }
+    a.z+=a.speed*dt;
+    if(a.kind==='rival'&&a.z>=r.route.length&&a.finishedAt===null)a.finishedAt=r.time;
+    const gap=a.z-r.distance,side=Math.abs(a.x-r.x),collisionLength=a.kind==='rival'?11:8;
+    if(Math.abs(gap)<collisionLength&&side<(a.kind==='rival'?.55:.45)){
+      if(r.hitTimer<=0){hurtPlayer(r,a.kind==='rival'?7:9,(r.x>=a.x?1:-1)*1.5);if(a.kind==='rival'&&a.hitTimer<=0)hurtRival(r,a,r.boosting?34:18);a.x=clamp(a.x+(a.x>=r.x?1:-1)*.22,-2.4,2.4);}
+    }
+    if(gap<-12&&!a.passed){a.passed=true;if(a.kind==='traffic'&&side>.45&&side<.95){r.nearMisses++;event(r,'CLOSE CALL +$15','bonus');}else if(a.kind==='rival'){r.overtakes++;event(r,`${a.name} IN THE MIRRORS`);}}
+  }
+  r.spawnIn-=dt;if(r.spawnIn<=0){r.spawnIn=2.8+random(r)*2.5;const x=LANES[Math.floor(random(r)*4)],z=r.distance+240+random(r)*90;if(!r.actors.some(a=>Math.abs(a.z-z)<25&&Math.abs(a.x-x)<.6))r.actors.push({id:r.nextId++,kind:'traffic',x,z,speed:19+random(r)*9,hp:99,hitTimer:0,disabled:0,color:Math.floor(random(r)*4),passed:false});}
+  r.actors=r.actors.filter(a=>a.kind==='rival'||a.z>r.distance-80);
+  for(const h of r.hazards){h.life-=dt;
+    if(h.owner!=='player'&&!h.used.includes('player')&&Math.abs(h.z-r.distance)<9&&Math.abs(h.x-r.x)<.48){h.used.push('player');r.slow=1.8;hurtPlayer(r,4,(random(r)>.5?1:-1)*1.9);event(r,'OIL! HOLD YOUR LINE','warning');}
+    if(h.owner==='player')for(const a of r.actors.filter(a=>a.kind==='rival')){if(!h.used.includes(a.id)&&Math.abs(h.z-a.z)<10&&Math.abs(h.x-a.x)<(h.type==='smoke'?1.2:.5)){h.used.push(a.id);a.disabled=h.type==='oil'?2.8:1.5;if(h.type==='oil')hurtRival(r,a,24);}}
+  }
+  r.hazards=r.hazards.filter(h=>h.life>0&&h.z>r.distance-150);
+  for(const p of r.projectiles){p.life-=dt;const previous=p.z;p.z+=p.speed*dt;const target=r.actors.filter(a=>a.kind==='rival'&&a.hp>0&&a.z>=previous-8&&a.z<=p.z+8&&Math.abs(a.x-p.x)<.45).sort((a,b)=>a.z-b.z)[0];if(target){hurtRival(r,target,30);p.life=0;}}
+  r.projectiles=r.projectiles.filter(p=>p.life>0);
+  r.particles.forEach(p=>p.life-=dt);r.particles=r.particles.filter(p=>p.life>0);
+  if(r.hp<=0){r.status='wrecked';r.boosting=false;r.result=makeResult(r);}
+  else if(r.distance>=r.route.length){r.status='finished';r.boosting=false;r.result=makeResult(r);}
+}
+function makeResult(r){const finished=r.status==='finished',position=racePosition(r),finish=finished?r.route.reward:Math.round(r.route.reward*.16*clamp(r.distance/r.route.length,0,1)),placing=finished?(6-position)*65:0,condition=finished?Math.round(r.hp*1.5):0,combat=r.takedowns*45,driving=r.nearMisses*15;return{finished,position,finish,placing,condition,combat,driving,total:finish+placing+condition+combat+driving,time:r.time,hp:Math.round(r.hp)};}
+function settleRace(profile,r){if(!r.result||r.paid)return false;r.paid=true;profile.money+=r.result.total;profile.condition=Math.max(55,Math.round(r.hp));profile.races++;if(r.result.finished){if(!profile.completed.includes(r.routeIndex))profile.completed.push(r.routeIndex);profile.best[r.route.id]=Math.min(profile.best[r.route.id]??6,r.result.position);}return true;}
+
+
+const THEMES={
+  desert:{sky:['#40758d','#6f9caa','#a2bdb5','#d5c9a5'],sun:'#f5d38d',far:'#7b8089',near:'#a27b70',ground:'#b98a61',shade:'#9c7056',rock:'#785d54',road:'#4c505c',stripe:'#e6d8b2',green:'#5e735d'},
+  sunset:{sky:['#424d77','#8b6c8c','#cd8f8b','#f0b680'],sun:'#ffe0a1',far:'#766882',near:'#9e6d79',ground:'#ab7160',shade:'#8c5a58',rock:'#674756',road:'#494655',stripe:'#e2c5a3',green:'#505f57'},
+  night:{sky:['#101a31','#192a46','#27425b','#487080'],sun:'#d2d3b3',far:'#26354c',near:'#36505b',ground:'#3c555c',shade:'#30454f',rock:'#293e4a',road:'#2b3545',stripe:'#9baeb0',green:'#294c50'},
+};
+const COLORS=[['#aa594d','#d98f65'],['#9b8f74','#cfbc90'],['#725f86','#ad90ae'],['#65846c','#a5b48c'],['#b0834e','#dfb776']];
+function createRenderer(canvas){
+  const c=canvas.getContext('2d',{alpha:false});let width=360,height=640;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){const b=canvas.getBoundingClientRect();width=360;height=Math.max(380,Math.round(360*b.height/Math.max(1,b.width)));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;c.imageSmoothingEnabled=false;}}
+  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
+  function poly(points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(Math.round(x),Math.round(y)):c.moveTo(Math.round(x),Math.round(y)));c.closePath();c.fill();}
+  function ellipse(x,y,rx,ry,color){c.fillStyle=color;c.beginPath();c.ellipse(Math.round(x),Math.round(y),Math.max(1,rx),Math.max(1,ry),0,0,Math.PI*2);c.fill();}
+  function truck(x,y,scale,color,light,steer=0,hp=100,time=0,player=false){
+    c.save();c.translate(Math.round(x),Math.round(y));c.scale(scale,scale);if(!reduced)c.rotate(clamp(steer,-1,1)*.045);
+    ellipse(3,1,25,6,'#19253499');
+    rect(-12,-80,24,20,color);rect(-11,-80,22,3,light);rect(-9,-75,18,7,'#1c3e52');rect(-7,-74,14,2,'#93aeb2');
+    rect(-18,-59,7,24,'#101e2a');rect(11,-59,7,24,'#101e2a');
+    rect(-21,-29,8,27,'#121d28');rect(13,-29,8,27,'#121d28');
+    rect(-20,-27,2,23,'#46515c');rect(18,-27,2,23,'#46515c');
+    rect(-16,-28,32,4,'#798992');rect(-16,-13,32,4,'#798992');rect(-8,-33,16,32,'#293a48');rect(-6,-31,3,30,'#788087');rect(3,-31,3,30,'#788087');
+    ellipse(0,-18,9,7,'#132b3b');ellipse(0,-20,8,4,'#667e8b');rect(-2,-18,4,6,'#2e4252');
+    rect(-17,-63,34,31,color);poly([[-17,-63],[-12,-70],[12,-70],[17,-63]],light);rect(-17,-62,4,28,light);rect(13,-62,4,28,'#203b55');
+    rect(-12,-60,24,3,light);rect(-10,-54,20,11,'#243d54');rect(-8,-52,16,7,'#3b6785');rect(-6,-52,12,2,'#91a9af');rect(-1,-52,2,8,'#243e57');
+    rect(-12,-39,24,2,light);rect(-12,-35,24,3,'#d4c7a7');rect(-17,-31,34,4,'#b9c5c1');
+    rect(-23,-69,4,41,'#9cabb0');rect(19,-69,4,41,'#9cabb0');rect(-23,-69,2,38,'#d9d5bf');rect(21,-69,2,38,'#d9d5bf');rect(-24,-70,5,2,'#5b7583');rect(19,-70,5,2,'#5b7583');
+    rect(-25,-54,6,2,'#a4b8bd');rect(19,-54,6,2,'#a4b8bd');rect(-27,-56,3,6,'#d4d5bd');rect(24,-56,3,6,'#d4d5bd');
+    rect(-20,-32,5,4,'#bec5bd');rect(15,-32,5,4,'#bec5bd');
+    rect(-19,-3,38,4,'#a9b8b7');rect(-18,-3,6,3,'#df805e');rect(12,-3,6,3,'#df805e');rect(-4,-2,8,3,'#e0d6b5');
+    for(let i=-10;i<=10;i+=5)rect(i,-68,2,2,'#ffd49a');
+    if(player){rect(-2,-37,4,4,'#d4cbb4');rect(-1,-36,2,2,'#49718e');rect(-11,-43,4,1,'#263d55');rect(7,-37,5,1,'#263d55');}
+    if(hp<45||player){for(let i=0;i<3;i++){const phase=(time*2+i*.35)%1;const a=hp<45?.45:.18;c.globalAlpha=a*(1-phase);rect(-26-phase*8,-75-phase*30,5+phase*9,4+phase*8,hp<45?'#18212c':'#d7d2ba');rect(21+phase*6,-74-phase*27,5+phase*8,4+phase*9,hp<45?'#18212c':'#d7d2ba');}c.globalAlpha=1;}
+    c.restore();
+  }
+  function car(x,y,s,color){c.save();c.translate(Math.round(x),Math.round(y));c.scale(s,s);ellipse(1,1,16,4,'#19253499');rect(-15,-27,5,26,'#12212c');rect(10,-27,5,26,'#12212c');rect(-12,-38,24,37,color);rect(-10,-35,20,7,'#b5c4bc');rect(-9,-26,18,9,'#243e50');rect(-7,-25,14,2,'#748f9a');rect(-12,-6,24,5,'#c1c8b7');rect(-10,-6,5,2,'#d56c53');rect(5,-6,5,2,'#d56c53');c.restore();}
+  function render(r,attract=false){
+    resize();const W=width,H=height,h=Math.round(H*(attract?.33:.25)),py=attract?H*.61:Math.max(h+90,Math.min(H*.70,H-260*W/canvas.clientWidth)),depth=py-h,roadHalf=W*.43,theme=THEMES[r.route.theme],distance=r.distance;
+    c.save();if(r.flash>0&&!reduced)c.translate(Math.round(Math.sin(r.time*90)*2),0);
+    for(let i=0;i<4;i++)rect(0,h*i/4,W,h/4+1,theme.sky[i]);
+    if(r.route.theme==='night'){for(let i=0;i<28;i++)rect((i*71+19)%W,(i*29+15)%Math.max(20,h-25),i%7===0?2:1,1,'#bfcac1');}
+    const sx=270-roadCurve(distance,r.routeIndex)*20,sy=h*.61;
+    ellipse(sx,sy,19,19,theme.sun);rect(sx-22,sy+5,44,3,theme.sky[2]);rect(sx-22,sy+12,44,3,theme.sky[3]);
+    for(let i=0;i<4;i++){const x=(i*93+20+Math.sin(distance/2000)*14)%W;rect(x,h*.32+i%2*15,38,2,theme.sky[2]);rect(x+8,h*.32-3+i%2*15,17,3,theme.sky[2]);}
+    const drift=roadCurve(distance,r.routeIndex)*22;
+    for(let layer=0;layer<2;layer++){
+      const points=[[-40,h+8]];for(let i=-1;i<11;i++){const x=i*42-drift*(layer+1),top=h-12-(Math.sin(i*9.4+layer*3)+1)*17-layer*2;points.push([x,top+8],[x+6,top+8],[x+6,top],[x+25,top],[x+25,top+6],[x+40,top+12]);}points.push([W+50,h+10]);poly(points,layer?theme.near:theme.far);
+    }
+    rect(0,h,W,H-h,theme.ground);
+    const curve=roadCurve(distance,r.routeIndex);
+    function center(z){return W/2+(roadCurve(distance+Math.min(z,900),r.routeIndex)-curve)*70*Math.min(1,Math.max(0,z/160));}
+    function project(x,z){const scale=70/(z+70);return{x:center(z)+x*roadHalf*scale/2,y:h+depth*scale,s:scale};}
+    for(let y=h+1;y<H;y++){
+      const t=(y-h)/depth,z=70/t-70,mid=center(z),hw=roadHalf*t,shoulder=Math.max(1,7*t);
+      if(Math.floor((z+distance)/12)%2===0)rect(0,y,W,1,theme.shade);
+      rect(mid-hw-shoulder,y,2*(hw+shoulder),1,Math.floor((z+distance)/9)%2?'#d1b18b':theme.rock);
+      rect(mid-hw,y,2*hw,1,theme.road);
+      rect(mid-hw+2*t,y,Math.max(1,1.5*t),1,theme.stripe);rect(mid+hw-4*t,y,Math.max(1,1.5*t),1,theme.stripe);
+      if(Math.floor((z+distance)/12)%3===0)for(const lane of[-.5,0,.5])rect(mid+hw*lane,y,Math.max(1,1.4*t),1,theme.stripe);
+      if(Math.floor((z+distance)/4)%11===0)rect(mid-hw*.73,y,hw*.27,1,'#262d3b1c');
+    }
+    const scenery=[];for(let i=Math.floor((distance-70)/30);i<Math.floor((distance+700)/30);i++){const z=i*30-distance;if(z<-20)continue;const side=i%2===0?1:-1;scenery.push({z,index:i,x:side*(2.65+(Math.abs(i*7)%6)*.13)});}
+    scenery.sort((a,b)=>b.z-a.z).forEach(o=>{const p=project(o.x,o.z),s=p.s;if(s<.06||s>2.5)return;
+      if(o.index%9===0){rect(p.x-2*s,p.y-32*s,3*s,32*s,theme.rock);rect(p.x-27*s,p.y-51*s,54*s,24*s,r.route.theme==='night'?'#244453':'#385e59');rect(p.x-25*s,p.y-49*s,50*s,1*s,'#93b2a2');if(s>.35){c.fillStyle=r.route.theme==='night'?'#dfad8e':'#d1d4b8';c.font=`${Math.max(4,Math.round(8*s))}px monospace`;c.textAlign='center';c.fillText(o.index%18===0?'LAST GAS':'TRUCK STOP',p.x,p.y-37*s);}}
+      else if(o.index%4===0){rect(p.x,p.y-28*s,5*s,28*s,theme.green);rect(p.x-8*s,p.y-18*s,8*s,4*s,theme.green);rect(p.x-8*s,p.y-26*s,3*s,9*s,theme.green);rect(p.x+5*s,p.y-12*s,8*s,4*s,theme.green);rect(p.x+10*s,p.y-21*s,3*s,10*s,theme.green);}
+      else{poly([[p.x-8*s,p.y],[p.x-5*s,p.y-4*s],[p.x+3*s,p.y-5*s],[p.x+10*s,p.y]],theme.rock);rect(p.x+10*s,p.y+2*s,14*s,1,theme.shade);}
+    });
+    if(r.route.theme==='night'){const p=project(r.x,0);poly([[p.x-26,p.y-63],[p.x-90,p.y-200],[p.x+80,p.y-200],[p.x+24,p.y-63]],'#e6d5a611');}
+    const finishZ=r.route.length-distance;if(finishZ>-20&&finishZ<500){const p=project(0,finishZ),half=roadHalf*p.s;for(let i=0;i<12;i++)for(let row=0;row<2;row++)rect(p.x-half+i*half/6,p.y+row*4*p.s,half/6+1,4*p.s,(i+row)%2?'#222f3e':'#ded6bc');if(p.s>.25){c.textAlign='center';c.font=`${Math.round(14*p.s)}px monospace`;c.fillStyle='#f7d28c';c.fillText('FINISH',p.x,p.y-14*p.s);}}
+    const things=[...r.hazards.map(o=>({...o,draw:'hazard'})),...r.actors.map(o=>({...o,draw:'actor'})),...r.projectiles.map(o=>({...o,draw:'bolt'})),{x:r.x,z:distance,draw:'player'}].sort((a,b)=>b.z-a.z);
+    for(const o of things){const z=o.z-distance;if(z<-35||z>650)continue;const p=project(o.x,z);if(p.s<.06||p.s>2.4)continue;
+      if(o.draw==='hazard'){if(o.type==='oil'){ellipse(p.x,p.y,19*p.s,5*p.s,'#17283c');ellipse(p.x-2*p.s,p.y-1*p.s,11*p.s,2*p.s,'#5a617d');}else{c.globalAlpha=.35;for(let i=0;i<4;i++)ellipse(p.x+(i-2)*20*p.s,p.y-16*p.s-i%2*12*p.s,23*p.s,19*p.s,'#b9b9ae');c.globalAlpha=1;}}
+      else if(o.draw==='bolt'){rect(p.x,p.y,3*p.s,12*p.s,'#ffd896');rect(p.x-1,p.y,5*p.s,3*p.s,'#fff1c7');}
+      else if(o.draw==='player'){if(r.hitTimer>0&&Math.floor(r.time*15)%2===0)c.globalAlpha=.72;truck(p.x,p.y,attract?1.55:1.2,'#315f91','#6c9bb5',r.vx,r.hp,r.time,true);c.globalAlpha=1;if(r.boosting)for(const side of[-1,1])rect(p.x+side*21,p.y+4,3,8+Math.sin(r.time*40)*5,'#d7d2a0');}
+      else if(o.kind==='traffic')car(p.x,p.y,p.s*.95,['#bbac83','#648e9b','#bd775d','#b7beb0'][o.color]);
+      else{const colors=COLORS[o.color];truck(p.x,p.y,p.s*1.2,colors[0],colors[1],o.disabled?Math.sin(r.time*12):0,o.hp,r.time);if(z<100&&z>12){rect(p.x-14*p.s,p.y-103*p.s,28*p.s,2,'#223544');rect(p.x-14*p.s,p.y-103*p.s,28*p.s*clamp(o.hp/65,0,1),2,'#dd9e6b');}}
+    }
+    for(const particle of r.particles){const p=project(particle.x,particle.z-distance);rect(p.x+Math.sin(particle.life*30)*8,p.y-12,2,3,particle.life>.4?'#ffe6a5':'#db8a53');}
+    if(r.flash>0){rect(0,0,W,H,'#d8824f18');}c.restore();
+  }
+  return{render,resize};
+}
+
+
+function createInput({zone,stick,thumb,boost,fire,onPause,onCycle,onFire,isActive,onGesture}){
+  const state={x:0,brake:0,boost:false,fire:false};const keys=new Set();let pointer=null,anchor={x:0,y:0};const held={boost:null,fire:null};
+  function reset(){pointer=null;held.boost=null;held.fire=null;keys.clear();state.x=0;state.brake=0;state.boost=false;state.fire=false;zone.classList.remove('engaged');stick.style.left='';stick.style.top='';stick.style.bottom='';thumb.style.transform='';boost.classList.remove('active');}
+  zone.addEventListener('pointerdown',e=>{if(!isActive()||pointer!==null)return;e.preventDefault();onGesture();pointer=e.pointerId;zone.setPointerCapture(pointer);const box=zone.getBoundingClientRect();anchor={x:e.clientX-box.left,y:e.clientY-box.top};stick.style.left=`${anchor.x-56}px`;stick.style.top=`${anchor.y-56}px`;stick.style.bottom='auto';zone.classList.add('engaged');});
+  zone.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;e.preventDefault();const box=zone.getBoundingClientRect();let x=e.clientX-box.left-anchor.x,y=e.clientY-box.top-anchor.y;const length=Math.hypot(x,y);if(length>48){x*=48/length;y*=48/length;}thumb.style.transform=`translate(${x}px,${y}px)`;state.x=Math.abs(x)<4?0:clamp(x/42,-1,1);state.brake=clamp((y-10)/32,0,1);});
+  const release=e=>{if(e.pointerId!==pointer)return;pointer=null;state.x=0;state.brake=0;zone.classList.remove('engaged');stick.style.left='';stick.style.top='';stick.style.bottom='';thumb.style.transform='';};
+  for(const type of['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(type,release);
+  for(const [name,element] of Object.entries({boost,fire})){
+    element.addEventListener('pointerdown',e=>{if(!isActive())return;e.preventDefault();onGesture();held[name]=e.pointerId;element.setPointerCapture(e.pointerId);state[name]=true;element.classList.add('active');if(name==='fire')onFire();});
+    const end=e=>{if(held[name]!==e.pointerId)return;held[name]=null;state[name]=false;element.classList.remove('active');};for(const type of['pointerup','pointercancel','lostpointercapture'])element.addEventListener(type,end);
+    element.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&isActive()){e.preventDefault();state[name]=true;onGesture();if(name==='fire'&&!e.repeat)onFire();}});element.addEventListener('keyup',()=>{state[name]=false;});element.addEventListener('blur',()=>{if(held[name]===null)state[name]=false;});
+  }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){onPause();return;}if(!isActive()||e.target.closest('button,a,input'))return;const allowed=['ArrowLeft','ArrowRight','ArrowDown','a','d','s',' ','Shift','e'];if(!allowed.includes(e.key))return;e.preventDefault();onGesture();keys.add(e.key);if(e.key==='e'&&!e.repeat)onCycle();if(e.key===' '&&!e.repeat)onFire();});
+  document.addEventListener('keyup',e=>keys.delete(e.key));
+  function read(){return{x:pointer===null?Number(keys.has('ArrowRight')||keys.has('d'))-Number(keys.has('ArrowLeft')||keys.has('a')):state.x,brake:Math.max(state.brake,Number(keys.has('ArrowDown')||keys.has('s'))),boost:state.boost||keys.has('Shift'),fire:state.fire||keys.has(' ')};}
+  return{read,reset};
+}
+
+function createAudio(){
+  let context,engine,gain,enabled=false;
+  function wake(){if(!enabled)return;try{if(!context){context=new(window.AudioContext||window.webkitAudioContext)();engine=context.createOscillator();gain=context.createGain();const filter=context.createBiquadFilter();filter.type='lowpass';filter.frequency.value=220;engine.type='sawtooth';engine.frequency.value=38;gain.gain.value=0;engine.connect(filter);filter.connect(gain);gain.connect(context.destination);engine.start();}context.resume().catch(()=>{});}catch{enabled=false;}}
+  function setEnabled(value){enabled=value;if(!enabled&&gain)gain.gain.value=0;else wake();}
+  function update(speed,active){if(!context||!gain)return;engine.frequency.setTargetAtTime(32+speed*1.6,context.currentTime,.1);gain.gain.setTargetAtTime(enabled&&active?.045:0,context.currentTime,.08);}
+  function effect(type){if(!enabled||!context)return;const osc=context.createOscillator(),volume=context.createGain();osc.type=type==='hit'?'square':'triangle';osc.frequency.setValueAtTime(type==='hit'?95:type==='weapon'?170:550,context.currentTime);osc.frequency.exponentialRampToValueAtTime(type==='hit'?35:type==='weapon'?65:800,context.currentTime+.12);volume.gain.setValueAtTime(.045,context.currentTime);volume.gain.exponentialRampToValueAtTime(.001,context.currentTime+.18);osc.connect(volume);volume.connect(context.destination);osc.start();osc.stop(context.currentTime+.2);}
+  return{wake,setEnabled,update,effect};
+}
+
+
+const $=id=>document.getElementById(id),app=$('app'),menu=$('menu-layer'),raceUI=$('race-ui'),renderer=createRenderer($('road')),audio=createAudio();
+const SAVE_KEY='whiplash-profile-v1';let profile=newProfile(),saveAvailable=true,screen='title',selectedRoute=0,race=null,paused=false,last=performance.now(),accumulator=0,toastTimer=0,helpReturn='title',pendingStart=false;
+try{profile=restoreProfile(JSON.parse(localStorage.getItem(SAVE_KEY)));}catch{saveAvailable=false;}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(profile));saveAvailable=true;}catch{saveAvailable=false;}}
+audio.setEnabled(profile.sound);
+const demo=createRace(newProfile(),0,15);demo.status='racing';demo.distance=450;demo.x=-.2;demo.speed=24;demo.actors=demo.actors.slice(0,3);
+const money=value=>'$'+value.toLocaleString('en-US');
+function toast(text){$('toast').textContent=text;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2400);}
+const saveNote=()=>saveAvailable?'Your rig and winnings save on this device.':'Saving is unavailable. Progress lasts for this tab.';
+function show(name,html,opaque=true){screen=name;menu.classList.toggle('opaque',opaque);menu.innerHTML=html;menu.scrollTop=0;raceUI.hidden=name!=='pause';input.reset();audio.update(0,false);}
+function top(back='title'){return `<div class="menu-top"><button class="back" data-action="${back}">BACK</button><span class="wallet">${money(profile.money)}</span></div>`;}
+function title(){paused=false;pendingStart=false;show('title',`<section class="title-screen"><div class="menu-top"><span class="brand-small">AFTER HOURS ARCADE</span><span class="version">MOBILE • 0.1</span></div><div class="title-lockup"><span class="eyebrow">HEAVY METAL. OPEN HIGHWAY.</span><h1>WHIPLASH</h1><p>BIG RIG EDITION</p></div><div class="title-bottom"><div class="rig-tag"><span>YOUR RIG · OLD BLUE</span></div><h2>A little diesel. A lot of trouble.</h2><p>Fight for your lane. Make the finish.<br>Put the winnings back under the hood.</p><button class="primary" data-action="routes">HIT THE HIGHWAY</button><button class="secondary" data-action="shop">TRUCK STOP <span aria-hidden="true">·</span> ${money(profile.money)}</button><div class="menu-foot"><button class="text-button" data-action="help">How to drive</button><a class="text-link" href="../../index.html">Return to arcade</a></div></div></section>`,false);}
+function routes(){show('routes',`<section class="page-screen">${top()}<span class="eyebrow" style="margin-top:26px">THE OUTLAW CIRCUIT</span><h1>Pick your trouble.</h1><p class="intro">Six drivers. Four lanes. One finish line.</p>${ROUTES.map((route,i)=>{const owned=profile.routes.includes(i),eligible=i===0||profile.completed.includes(i-1);return `<button class="route-card ${selectedRoute===i?'selected':''}" data-action="${owned?'select-route':'unlock-route'}" data-id="${i}" aria-pressed="${selectedRoute===i}" ${!owned&&(!eligible||profile.money<route.cost)?'disabled':''}><span class="route-meta"><span>${route.tag}</span><span>${(route.length/1609).toFixed(1)} MI</span></span><strong>${route.name}</strong><p>${route.description}</p><span class="route-state">${owned?(profile.best[route.id]?`BEST FINISH #${profile.best[route.id]} · ${selectedRoute===i?'SELECTED':'AVAILABLE'}`:selectedRoute===i?'SELECTED · READY TO RACE':'AVAILABLE'):eligible?`UNLOCK PERMIT · ${money(route.cost)}`:`FINISH ${ROUTES[i-1].name.toUpperCase()} TO UNLOCK`}</span></button>`;}).join('')}<div class="bottom-action"><button class="primary" data-action="prepare">RACE ${ROUTES[selectedRoute].name.toUpperCase()}</button><p class="save-note">Rig condition ${Math.round(profile.condition)}%. Weapons refill before every race.</p></div></section>`);}
+function help(){helpReturn=screen==='pause'?'pause':screen==='routes'?'routes':'title';show('help',`<section class="page-screen">${top('help-back')}<span class="eyebrow" style="margin-top:26px">GET A FEEL FOR THE RIG</span><h1>Own your lane.</h1><div class="help-rows"><div class="help-row"><div class="help-symbol">◎</div><div><strong>Left thumb: steer</strong><p>Touch anywhere in the lower-left driving area. The joystick appears under your thumb. Drag left or right, and release to settle the steering.</p></div></div><div class="help-row"><div class="help-symbol">Ⅱ</div><div><strong>Pull back to brake</strong><p>The truck accelerates automatically. Pull the joystick down to slow down and find an opening.</p></div></div><div class="help-row"><div class="help-symbol">✦</div><div><strong>Right thumb: fight</strong><p>Use your weapon or hold boost to pull ahead. Tap the weapon name to switch unlocked equipment. Boost refills when released.</p></div></div><div class="help-row"><div class="help-symbol">$</div><div><strong>Finish in one piece</strong><p>Watch for rival oil slicks and sideswipes. Finish to earn cash, then repair and upgrade at the truck stop. A free tow restores at least 55% condition after each race.</p></div></div></div><div class="bottom-action"><button class="primary" data-action="help-done">${pendingStart?'START THE ENGINE':'GOT IT'}</button></div></section>`);}
+function shop(){show('shop',`<section class="page-screen">${top()}<span class="eyebrow" style="margin-top:26px">OPEN ALL NIGHT</span><h1>The truck stop.</h1><div class="shop-rig"><span class="swatch" aria-hidden="true"></span><div><strong>Old Blue</strong><p>Kenworth sleeper tractor · ${Math.round(profile.condition)}% condition</p></div></div><div class="shop-heading">KEEP IT RUNNING</div><div class="shop-item"><div><strong>Repair the rig</strong><p>Restore condition to 100%.</p></div><button data-action="buy" data-type="repair" ${profile.condition>=100||profile.money<price(profile,'repair')?'disabled':''}>${profile.condition>=100?'ALL GOOD':money(price(profile,'repair'))}</button></div>${Object.entries(UPGRADES).map(([key,item])=>`<div class="shop-item"><div><strong>${item.name}</strong><p>${item.description}</p><div class="level-dots" aria-label="Level ${profile.upgrades[key]} of 3">${[0,1,2].map(i=>`<span class="${i<profile.upgrades[key]?'owned':''}"></span>`).join('')}</div></div><button data-action="buy" data-type="upgrade" data-id="${key}" ${profile.upgrades[key]>=3||profile.money<price(profile,'upgrade',key)?'disabled':''}>${profile.upgrades[key]>=3?'MAXED':money(price(profile,'upgrade',key))}</button></div>`).join('')}<div class="shop-heading" style="margin-top:25px">A LITTLE EXTRA PERSUASION</div>${Object.entries(WEAPONS).map(([key,item])=>{const owned=profile.weapons.includes(key);return `<div class="shop-item"><div><strong>${item.name}</strong><p>${key==='oil'?'Drop a slippery surprise behind you.':key==='bolts'?'Strike the rival directly ahead.':'Break pursuit and slow rivals behind you.'}<br>${item.ammo} uses per race · free refills</p></div><button data-action="${owned?'equip':'buy'}" data-type="weapon" data-id="${key}" ${owned&&profile.equipped===key||!owned&&profile.money<item.cost?'disabled':''}>${owned?profile.equipped===key?'EQUIPPED':'EQUIP':money(item.cost)}</button></div>`;}).join('')}<div class="shop-links"><button class="secondary" data-action="routes">ROUTE PERMITS & RACES</button></div><p class="save-note">${saveNote()}</p></section>`);}
+function start(){if(!profile.routes.includes(selectedRoute))return;profile.tutorial=true;save();race=createRace(profile,selectedRoute);paused=false;screen='race';menu.innerHTML='';raceUI.hidden=false;input.reset();accumulator=0;audio.wake();$('route-name').textContent=race.route.name;updateHUD();}
+function pause(){if(!race||!['countdown','racing'].includes(race.status))return;if(paused&&screen==='pause'){resume();return;}if(screen!=='race')return;paused=true;show('pause',`<section class="pause-panel"><span class="eyebrow">PULL OVER A MINUTE</span><h1>Engine's still warm.</h1><p>The race is paused. Your place on the highway is waiting.</p><button class="primary" data-action="resume">BACK ON THE ROAD</button><button class="secondary" data-action="help">TOUCH CONTROLS</button><button class="secondary" data-action="sound">SOUND ${profile.sound?'ON':'OFF'}</button><button class="secondary" data-action="quit">LEAVE RACE</button></section>`,true);}
+function resume(){paused=false;screen='race';menu.innerHTML='';raceUI.hidden=false;input.reset();accumulator=0;audio.wake();}
+function results(){settleRace(profile,race);save();const s=race.result;show('results',`<section class="page-screen"><div class="menu-top"><span class="brand-small">${race.route.name.toUpperCase()}</span><span class="wallet">${money(profile.money)}</span></div><div class="results-icon">${s.finished?'#'+s.position:'DNF'}${s.finished?'<small> / 6</small>':''}</div><h1>${s.finished?s.position===1?'King of the highway.':'Still in one piece.':'That’ll buff out.'}</h1><p class="intro">${s.finished?`${Math.floor(s.time/60)}:${String(Math.floor(s.time%60)).padStart(2,'0')} on the road · ${s.hp}% condition at the finish.`:'The tow truck brought Old Blue home. A basic repair gets you back into the next race.'}</p><div class="result-lines">${[['Finish payout',s.finish],['Race position',s.placing],['Rig condition',s.condition],['Rival takedowns',s.combat],['Close calls',s.driving]].map(([label,value])=>`<div class="result-line"><span>${label}</span><strong>${money(value)}</strong></div>`).join('')}</div><div class="result-total"><span>YOUR TAKE</span><strong>+${money(s.total)}</strong></div><div class="bottom-action"><button class="primary" data-action="shop">VISIT THE TRUCK STOP</button><button class="secondary" data-action="routes">NEXT RACE</button><p class="save-note">${saveNote()}${s.hp<55?' Free recovery repair: 55% condition.':''}</p></div></section>`);}
+function setSound(){profile.sound=!profile.sound;audio.setEnabled(profile.sound);save();$('sound').setAttribute('aria-pressed',String(profile.sound));$('sound').setAttribute('aria-label',`Turn sound ${profile.sound?'off':'on'}`);$('sound').style.opacity=profile.sound?'1':'.65';}
+function updateHUD(){if(!race)return;$('speed').textContent=Math.round(race.speed*2.237);$('position').textContent=racePosition(race);$('remaining').textContent=`${(Math.max(0,race.route.length-race.distance)/1609).toFixed(1)} MI TO GO`;$('health-fill').style.width=`${race.hp}%`;$('health-fill').style.background=race.hp<30?'#e57358':'#85c6b3';$('health-meter').setAttribute('aria-valuenow',String(Math.round(race.hp)));$('distance-fill').style.width=`${Math.min(100,race.distance/race.route.length*100)}%`;
+  const msg=race.messageTime>0?race.message:'';if($('race-message').textContent!==msg)$('race-message').textContent=msg;
+  const count=race.status==='countdown'?String(Math.max(1,Math.ceil(race.countdown))):'';if($('countdown').textContent!==count)$('countdown').textContent=count;
+  $('weapon-select').textContent=WEAPONS[race.weapon].name.toUpperCase();$('weapon-select').disabled=race.weapons.length<2;$('fire-label').textContent=WEAPONS[race.weapon].action;$('ammo').textContent=`${race.ammo[race.weapon]} LEFT`;$('fire').disabled=race.ammo[race.weapon]===0;$('boost-label').textContent=`${Math.round(race.boost)}%`;
+}
+const input=createInput({zone:$('drive-zone'),stick:$('stick'),thumb:$('stick-thumb'),boost:$('boost'),fire:$('fire'),onPause:pause,onCycle:()=>{if(race)cycleWeapon(race);},onFire:()=>{if(race)useWeapon(race);},isActive:()=>screen==='race'&&!paused,onGesture:()=>audio.wake()});
+$('pause').addEventListener('click',pause);$('sound').addEventListener('click',setSound);$('weapon-select').addEventListener('click',()=>{if(race)cycleWeapon(race);});
+menu.addEventListener('click',e=>{const button=e.target.closest('[data-action]');if(!button||button.disabled)return;audio.wake();const action=button.dataset.action,id=button.dataset.id;
+  if(action==='title')title();else if(action==='routes')routes();else if(action==='select-route'){selectedRoute=Number(id);routes();}
+  else if(action==='unlock-route'){if(purchase(profile,'route',Number(id))){save();selectedRoute=Number(id);routes();toast('Route permit unlocked.');}}
+  else if(action==='prepare'){pendingStart=true;if(!profile.tutorial)help();else start();}
+  else if(action==='help')help();else if(action==='help-done'||action==='help-back'){if(action==='help-done'&&pendingStart)start();else if(helpReturn==='pause'){screen='race';paused=false;pause();}else if(helpReturn==='routes'){pendingStart=false;routes();}else title();}
+  else if(action==='shop')shop();else if(action==='buy'){if(purchase(profile,button.dataset.type,id)){save();const scroll=menu.scrollTop;shop();menu.scrollTop=scroll;toast('Ready for the next run.');}}
+  else if(action==='equip'){if(profile.weapons.includes(id)){profile.equipped=id;save();const scroll=menu.scrollTop;shop();menu.scrollTop=scroll;}}
+  else if(action==='resume')resume();else if(action==='sound'){setSound();screen='race';paused=false;pause();}
+  else if(action==='quit'){show('quit',`<section class="pause-panel"><span class="eyebrow">LEAVE THIS RUN?</span><h1>Call the tow truck?</h1><p>This race will end without a payout. Your existing money and upgrades are safe.</p><button class="primary" data-action="confirm-quit">LEAVE RACE</button><button class="secondary" data-action="resume">KEEP RACING</button></section>`);}
+  else if(action==='confirm-quit'){race=null;title();}
+});
+function suspend(){input.reset();if(screen==='race')pause();audio.update(0,false);}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});window.addEventListener('blur',suspend);window.addEventListener('pagehide',save);window.addEventListener('resize',()=>{renderer.resize();input.reset();});
+let hudClock=0;
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(screen==='race'&&!paused&&race){accumulator+=dt;while(accumulator>=1/60){stepRace(race,input.read(),1/60);accumulator-=1/60;if(race.result){results();break;}}for(const event of race.events.splice(0))audio.effect(event.type);renderer.render(race);audio.update(race.speed,screen==='race'&&race.status==='racing');hudClock+=dt;if(hudClock>.06){updateHUD();hudClock=0;}}
+  else if(race&&(['pause','quit','results'].includes(screen)||screen==='help'&&helpReturn==='pause')){renderer.render(race);}
+  else{demo.time+=dt;demo.distance+=dt*12;demo.actors.forEach((a,i)=>{a.z=demo.distance+60+i*66;a.x=[-1.5,1.5,.5][i];a.speed=24;});renderer.render(demo,true);}
+  requestAnimationFrame(frame);
+}
+save();title();$('sound').setAttribute('aria-pressed',String(profile.sound));requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>

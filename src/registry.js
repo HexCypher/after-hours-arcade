@@ -1,6 +1,25 @@
 // Cabinet bounds use percentages of the room artwork, from its upper-left corner.
 export const games = [
   {
+    id: 'vesper',
+    title: 'Vesper',
+    subtitle: 'The Black Bell',
+    genre: 'Survival bullet hell',
+    status: 'Playable · v0.6.0',
+    entry: './games/vesper/',
+    thumbnail: 'games/vesper/preview.webp',
+    theme: 'amber',
+    cabinet: { x: 68.5, y: 23, width: 12.5, height: 62.5 },
+    cabinetArt: 'games/vesper/cabinet.webp',
+    portfolio: {
+      description: 'Choose a covenant, gather souls in a seeded cathedral, and survive long enough to face the Bellkeeper.',
+      architecture: 'Native JavaScript modules separate the fixed-step simulation, procedural generation, input, rendering, and profile storage.',
+      technologies: ['JavaScript', 'Canvas 2D', 'Web Audio', 'HTML', 'CSS'],
+      history: ['Imported the playable v0.6.0 build into After Hours Arcade.'],
+      source: 'https://github.com/HexCypher/browserGame_Prototype/tree/41c29a636e1da62ee5dbe82c3fca4182e66b71c6',
+    },
+  },
+  {
     id: 'whiplash',
     title: 'Whiplash',
     subtitle: 'Big Rig Edition',

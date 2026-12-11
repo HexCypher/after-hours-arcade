@@ -1,6 +1,6 @@
 # After Hours Arcade
 
-A browser-based retro arcade and portfolio for independent game projects. The landing page includes two interactive cabinets, a lounge, a vending machine, and an expansion bay. The cabinets open standalone project placeholders. Each placeholder links back to the arcade.
+A browser-based retro arcade and portfolio for independent game projects. The landing page includes three interactive cabinets, a lounge, a vending machine, and an expansion bay. Vesper is playable and the other two cabinets open standalone project placeholders. Each game page links back to the arcade.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ Select GitHub Actions as the Pages source for this repository. The included work
 2. Add its entry to `src/registry.js`. Set its unique ID, title, subtitle, genre, status, relative entry URL, thumbnail, and accent theme. Add cabinet bounds if it has a place in the room.
 3. If the project has portfolio information, include its description, architecture, technologies, development history, or an HTTP(S) source code link. Empty fields are omitted.
 
-Cabinet bounds use percentages of the room artwork. Update the artwork and registry bounds together when adding a cabinet to this room. The lineup also supports registry entries without a physical cabinet.
+Cabinet bounds use percentages of the room artwork. Update the room artwork and registry bounds together, or supply an optional `cabinetArt` overlay. The lineup also supports registry entries without a physical cabinet.
 
 ## Design decisions and future development
 
@@ -44,3 +44,9 @@ The first room uses a single illustrated backdrop with native interactive contro
 Games run through static URLs and have no dependency on the arcade runtime. Each placeholder keeps its styles and artwork in its own directory. Their architectures can diverge as game development begins. Portfolio metadata is optional and opens on demand.
 
 Add movement and avatars when the room needs them. If the world expands, move room art and object definitions into room-specific data. NPC behavior, events, multiplayer, durable profiles, achievements, and cartoon animation can each introduce their own state and lifecycle as requirements emerge. Browser storage currently contains only one preference. No cross-device or cross-game storage contract is assumed.
+
+## Vesper: The Black Bell
+
+The Vesper cabinet runs the playable v0.6.0 static build under `games/vesper/`. The port uses [upstream commit `41c29a6`](https://github.com/HexCypher/browserGame_Prototype/tree/41c29a636e1da62ee5dbe82c3fca4182e66b71c6). The game remains playable through its own entry URL. Its title, pause, upgrade, and results menus link back to the arcade. The standalone game and the arcade copy share Vesper’s saved preferences and records when both are served from the same origin.
+
+To refresh the port, run `npm run check` and `npm run build` in the Vesper repository and bring over the static build’s HTML, JavaScript, and CSS. Preserve the return links in `index.html`, the anchor selector in the overlay keyboard focus loop, and the `.arcade-return` styles. The port’s preview and cabinet artwork are stored beside the game.

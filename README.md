@@ -1,6 +1,6 @@
 # After Hours Arcade
 
-A browser-based retro arcade and portfolio for independent game projects. The landing page includes three interactive cabinets, a lounge, a vending machine, and an expansion bay. Vesper is playable and the other two cabinets open standalone project placeholders. Each game page links back to the arcade.
+A browser-based retro arcade and portfolio for independent game projects. The landing page includes three interactive cabinets, a lounge, a vending machine, and an expansion bay. Vesper and Cat Lady are playable; Whiplash opens a project placeholder. Each game page links back to the arcade.
 
 ## Run locally
 
@@ -41,12 +41,27 @@ Cabinet bounds use percentages of the room artwork. Update the room artwork and 
 
 The first room uses a single illustrated backdrop with native interactive controls over it. This keeps the landing page small and allows later rooms or an explorable renderer to use the same registry and action interface. The atmosphere uses constrained, deterministic light placement. Furniture and expansion objects have their own room definitions.
 
-Games run through static URLs and have no dependency on the arcade runtime. Each placeholder keeps its styles and artwork in its own directory. Their architectures can diverge as game development begins. Portfolio metadata is optional and opens on demand.
+Games run through static URLs and have no dependency on the arcade runtime. Each game keeps its styles and artwork in its own directory. Portfolio metadata is optional and opens on demand.
 
-Add movement and avatars when the room needs them. If the world expands, move room art and object definitions into room-specific data. NPC behavior, events, multiplayer, durable profiles, achievements, and cartoon animation can each introduce their own state and lifecycle as requirements emerge. Browser storage currently contains only one preference. No cross-device or cross-game storage contract is assumed.
+Add movement and avatars when the room needs them. If the world expands, move room art and object definitions into room-specific data. NPC behavior, events, multiplayer, durable profiles, achievements, and cartoon animation can each introduce their own state and lifecycle as requirements emerge. The arcade stores its last-opened cabinet; individual games maintain their own save keys. No cross-device or cross-game storage contract is assumed.
 
 ## Vesper: The Black Bell
 
 The Vesper cabinet runs the playable v0.6.0 static build under `games/vesper/`. The port uses [upstream commit `41c29a6`](https://github.com/HexCypher/browserGame_Prototype/tree/41c29a636e1da62ee5dbe82c3fca4182e66b71c6). The game remains playable through its own entry URL. Its title, pause, upgrade, and results menus link back to the arcade. The standalone game and the arcade copy share Vesper’s saved preferences and records when both are served from the same origin.
 
 To refresh the port, run `npm run check` and `npm run build` in the Vesper repository and bring over the static build’s HTML, JavaScript, and CSS. Preserve the return links in `index.html`, the anchor selector in the overlay keyboard focus loop, and the `.arcade-return` styles. The port’s preview and cabinet artwork are stored beside the game.
+
+## Cat Lady: A Little Room for Hope
+
+The Cat Lady cabinet now opens a playable 2.5D rescue adventure at `games/cat-lady/`. Explore three cluttered wings, rescue nine named cats before their food runs out, and bring them to a furnished sanctuary. You can carry two cats, feed waiting cats, find food caches, clear loose piles, follow a return trail, and pet rescued cats. Progress saves locally in this browser.
+
+Move with WASD, arrows, or click/tap. E interacts and clears piles; F feeds; Q listens; M opens the map; J opens the journal; Escape pauses. On touch devices, directional controls are also available. The sanctuary, menus, and background tabs pause hunger. Each wing starts its timer only when entered. Failed wings can be retried without losing cats already home.
+
+No build or dependencies are required. See [the Cat Lady README](games/cat-lady/README.md) for architecture and checks. From the arcade root, run:
+
+```sh
+node --test games/cat-lady/tests/engine.test.mjs
+node scripts/verify-arcade.mjs
+```
+
+The GitHub Pages workflow runs both checks before publishing. The arcade check validates all cabinet assets, relative game links, return links, and Vesper smoke simulations. After changing Cat Lady's source, regenerate its offline export with `node games/cat-lady/build-standalone.mjs`.

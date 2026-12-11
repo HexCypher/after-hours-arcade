@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#171c23"><meta name="description" content="An isometric cat rescue adventure through a house full of forgotten things.">
+<meta name="theme-color" content="#171c23"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="A mobile isometric cat rescue adventure through a house full of forgotten things.">
 <title>Cat Lady · A Little Room for Hope</title><link rel="icon" href="../../assets/icon.png"><link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main id="game" aria-label="Cat Lady game">
-<canvas id="world" tabindex="0" aria-label="Isometric house. WASD or arrows to move, or click the floor. E interacts, F feeds, Q listens, M opens the map, Escape pauses."></canvas>
-<header class="topbar"><a class="arcade-link" href="../../">AFTER HOURS <span>/</span></a><div class="wordmark">CAT LADY<span>A LITTLE ROOM FOR HOPE</span></div><div class="top-actions"><button id="sound" class="icon-button" aria-label="Enable sound">SOUND OFF</button><button id="pause" class="icon-button" aria-label="Pause game">Ⅱ</button></div></header>
-<section class="location hud-panel" aria-label="Current location"><div class="overline" id="chapter">A CORNER OF YOUR OWN</div><h1 id="room-name">The sanctuary</h1><p id="room-description">A little less clutter. A little more hope.</p><div class="room-status"><span class="tiny-paw">✦</span><span id="room-status">Safe here. Take your time.</span></div></section>
-<aside class="rescue-panel hud-panel" aria-label="Rescue progress"><div class="overline">EVERY LITTLE LIFE COUNTS</div><div class="rescue-total"><span id="rescued">0</span><span class="rescue-label">cats home<small>9 to find in this chapter</small></span><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8"/><ellipse cx="8" cy="18" rx="4" ry="6" transform="rotate(-25 8 18)"/><ellipse cx="16" cy="10" rx="4" ry="6"/><ellipse cx="26" cy="11" rx="4" ry="6"/><ellipse cx="33" cy="20" rx="4" ry="6" transform="rotate(25 33 20)"/></svg></div><div class="progress-track"><i id="rescue-progress"></i></div><button id="journal-button" class="text-button">Meet your cats <kbd>J</kbd></button></aside>
-<section id="objective" class="objective"><span class="objective-star">◇</span><div><span class="overline">ONE SMALL STEP</span><p id="objective-text">Explore the house. Someone is waiting.</p></div></section>
-<div id="cat-alert" class="cat-alert" hidden><span id="cat-alert-name"></span><span class="hunger-track"><i id="cat-hunger"></i></span><span id="cat-alert-condition"></span></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<button id="context" class="context" hidden><kbd>E</kbd><span id="context-label">Interact</span></button>
-<aside id="minimap-panel" class="minimap-panel" hidden><div class="overline">HOUSE NOTES <button id="map-close" aria-label="Close map">×</button></div><canvas id="minimap" width="230" height="230" aria-label="Map: cream paths, teal home, gold cats, pink player"></canvas><p>● You <span>● Home</span> <em>● Cat</em></p></aside>
-<footer class="bottom-bar"><div class="inventory"><span class="bag-icon" aria-hidden="true">▧</span><div><span class="overline">IN YOUR ARMS</span><span id="carrying">No passengers yet <small>0 / 2</small></span></div><span class="inventory-divider"></span><div><span class="overline">CAT FOOD</span><span id="food">4 tins</span></div></div><nav class="game-controls" aria-label="Game controls"><span><kbd>W A S D</kbd> Move</span><button id="listen"><kbd>Q</kbd> Listen</button><button id="feed"><kbd>F</kbd> Feed</button><button id="map-button"><kbd>M</kbd> Map</button><button id="help"><kbd>?</kbd></button></nav></footer>
-<div class="touch-controls" aria-label="Touch movement"><button data-move="up" aria-label="Move up">▲</button><button data-move="left" aria-label="Move left">◀</button><button data-move="down" aria-label="Move down">▼</button><button data-move="right" aria-label="Move right">▶</button><button id="touch-interact">E</button></div>
+<main id="game" aria-label="Cat Lady mobile game">
+<canvas id="world" tabindex="0" aria-label="Drag anywhere on the playfield to move with the floating joystick. Release to stop. Tap nearby action prompts to interact."></canvas>
+<header class="topbar"><a class="wordmark" href="../../" aria-label="Return to arcade">CAT LADY<span>A LITTLE ROOM FOR HOPE</span></a><button id="fullscreen" class="fullscreen-button" aria-label="Enter fullscreen" aria-pressed="false"><span aria-hidden="true">⛶</span><span class="fullscreen-label">Fullscreen</span></button></header>
+<section class="location hud-panel" aria-label="Current location"><div class="overline" id="chapter">A CORNER OF YOUR OWN</div><h1 id="room-name">The sanctuary</h1><p id="room-description">A little less clutter. A little more hope.</p><div class="room-status"><span aria-hidden="true">✦</span><span id="room-status">Safe here. Take your time.</span></div></section>
+<aside class="rescue-panel hud-panel" aria-label="Rescue progress"><div><strong id="rescued">0</strong><span> / 9</span></div><span class="rescue-label">cats home</span><div class="progress-track"><i id="rescue-progress"></i></div></aside>
+<div id="cat-alert" class="cat-alert" hidden><span id="cat-alert-name"></span><span id="cat-alert-condition"></span><span class="hunger-track"><i id="cat-hunger"></i></span></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<section id="objective" class="objective"><div><p id="objective-text">Someone is waiting.</p></div></section>
+<section id="action-prompt" class="action-prompt" aria-label="Nearby interaction" hidden><div class="overline" id="prompt-kind">NEARBY</div><h2 id="prompt-title">A small discovery</h2><p id="prompt-detail"></p><div class="prompt-actions"><button id="context" class="primary"><span id="context-label">Interact</span></button><button id="feed" class="secondary" hidden>Leave food</button></div></section>
+<div id="joystick" class="joystick" aria-hidden="true" hidden><div class="joystick-ring"></div><div id="joystick-thumb" class="joystick-thumb"></div></div>
+<div id="move-hint" class="move-hint" aria-hidden="true"><span class="hint-stick"></span>Touch & drag to move</div>
+<footer class="bottom-bar"><div class="inventory"><div><span class="overline">IN YOUR ARMS</span><span id="carrying">No passengers <small>0 / 2</small></span></div><div class="food-inventory"><span class="overline">CAT FOOD</span><span id="food">4 tins</span></div></div><nav class="game-controls" aria-label="Game controls"><button id="listen"><span aria-hidden="true">♪</span>Listen</button><button id="map-button"><span aria-hidden="true">▧</span>Map</button><button id="journal-button"><span aria-hidden="true">♡</span>Cats</button><button id="pause" aria-label="Open game menu"><span aria-hidden="true">☰</span>Menu</button></nav></footer>
 <div id="overlay" class="overlay"><section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section></div>
-<div class="version">A LITTLE ROOM FOR HOPE · PROTOTYPE 0.1</div>
 </main><script type="module" src="./src/game.js"></script>
 </body></html>

@@ -2,36 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#171c23"><meta name="description" content="An isometric cat rescue adventure through a house full of forgotten things.">
+<meta name="theme-color" content="#171c23"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="A mobile isometric cat rescue adventure through a house full of forgotten things.">
 <title>Cat Lady · A Little Room for Hope</title><style>
-:root{color-scheme:dark;--ink:#f5edd8;--muted:#a7b3b1;--mint:#b9ddbc;--gold:#efc581;--line:#ffffff1c;font:16px 'Trebuchet MS',Verdana,sans-serif;background:#171c23;color:var(--ink)}
-*{box-sizing:border-box}body{margin:0;overflow:hidden}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;border:0;transition:background .15s,color .15s}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:4px}a{color:inherit}#game{height:100dvh;min-height:470px;position:relative;isolation:isolate;overflow:hidden;background:#171c23}#world{position:absolute;inset:0;width:100%;height:100%;outline:0;touch-action:none}button:hover{color:#fff}.topbar{height:85px;position:absolute;top:0;left:34px;right:34px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:26px;pointer-events:none}.topbar>*{pointer-events:auto}.arcade-link{font-size:.67rem;letter-spacing:.15em;text-decoration:none;color:var(--muted)}.arcade-link span{margin-left:20px;color:#61706f}.wordmark{font:bold 1.5rem Georgia,serif;letter-spacing:.1em;line-height:1.3}.wordmark>span{display:block;font:9px 'Trebuchet MS',sans-serif;letter-spacing:.21em;color:var(--mint)}.top-actions{margin-left:auto;display:flex;align-items:center;gap:14px}.icon-button{background:#ffffff08;border:1px solid var(--line);padding:10px 12px;border-radius:5px;font-size:.65rem;letter-spacing:.1em;min-height:36px}#pause{font-size:1rem;min-width:40px}.hud-panel{position:absolute;pointer-events:none}.location{left:35px;top:116px}.overline{font-size:.61rem;font-weight:bold;letter-spacing:.19em;line-height:1.5;color:var(--mint)}.location h1{font:normal clamp(25px,2.6vw,36px) Georgia,serif;margin:10px 0 8px}.location p{font-size:.8rem;color:var(--muted);margin:0;max-width:300px;line-height:1.55}.room-status{display:flex;align-items:center;gap:8px;font-size:.7rem;color:#c0c7bc;margin-top:17px}.tiny-paw{color:var(--gold);font-size:1.2rem}.rescue-panel{right:35px;top:116px;width:210px}.rescue-total{display:flex;align-items:center;gap:10px;margin:12px 0 18px}#rescued{font:normal 45px Georgia,serif;line-height:1}.rescue-label{font-size:.85rem;color:#eee8d7}.rescue-label small{display:block;font-size:.63rem;color:var(--muted);margin-top:5px}.paw{fill:var(--mint);width:30px;height:30px;margin-left:auto;opacity:.7}.progress-track{height:3px;background:#ffffff16}.progress-track i{display:block;width:0%;height:100%;background:var(--mint);transition:width .3s}.text-button{pointer-events:auto;background:none;padding:15px 0;display:flex;align-items:center;justify-content:space-between;width:100%;font-size:.72rem;color:var(--muted)}kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;min-height:22px;padding:2px 5px;border:1px solid #b9ddbc38;border-bottom:2px solid #b9ddbc38;border-radius:4px;font:10px 'Trebuchet MS',sans-serif;color:#d7dacc;background:#151f24aa;white-space:nowrap}.objective{position:absolute;left:35px;bottom:122px;display:flex;gap:13px;align-items:center;max-width:315px;pointer-events:none}.objective-star{font-size:30px;color:var(--gold)}.objective .overline{color:var(--gold);font-size:.58rem}.objective p{margin:5px 0 0;font-size:.76rem;line-height:1.6;color:#d6d9ce}.bottom-bar{position:absolute;bottom:28px;left:35px;right:35px;min-height:68px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px}.inventory{display:flex;gap:14px;align-items:center}.bag-icon{font-size:33px;color:var(--gold)}.inventory .overline{display:block;font-size:.55rem;color:var(--muted);margin-bottom:6px}.inventory div>span:last-child{font-size:.8rem}.inventory small{margin-left:9px;color:var(--muted);font-size:.68rem}.inventory-divider{height:29px;width:1px;background:var(--line);margin:0 8px}.game-controls{display:flex;align-items:center;gap:20px}.game-controls>span,.game-controls button{font-size:.7rem;color:var(--muted);background:none;white-space:nowrap;padding:0}.game-controls kbd{margin-right:5px}.version{position:absolute;bottom:8px;right:35px;font-size:8px;letter-spacing:.17em;color:#607071;pointer-events:none}.context{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#eef0d8;color:#253632;padding:10px 18px 10px 10px;border:1px solid #fff8cd;border-radius:6px;box-shadow:0 4px 20px #0005;font-size:.83rem;max-width:90%;white-space:nowrap}.context:hover{background:#fff8db;color:#1a2924}.context kbd{background:#30433c;color:#fff;min-width:27px;min-height:27px;border-color:#30433c}[hidden]{display:none!important}#toast{position:absolute;left:50%;top:103px;transform:translateX(-50%) translateY(-8px);opacity:0;transition:opacity .2s,transform .2s;background:#202d30ed;border:1px solid #819d8050;border-radius:5px;padding:12px 20px;max-width:520px;width:max-content;font-size:.8rem;line-height:1.5;text-align:center;pointer-events:none;z-index:2}#toast.show{opacity:1;transform:translateX(-50%)}.cat-alert{position:absolute;right:35px;top:286px;width:210px;display:flex;flex-wrap:wrap;gap:8px;font-size:.7rem}.hunger-track{height:4px;width:100%;background:#ffffff15;order:2}.hunger-track i{display:block;height:100%;background:var(--gold);transition:width .3s}#cat-alert-condition{margin-left:auto;color:var(--muted);font-size:.65rem}.minimap-panel{position:absolute;right:35px;bottom:120px;padding:14px;background:#18232bec;border:1px solid #ffffff20;border-radius:7px;z-index:2}.minimap-panel .overline{display:flex;justify-content:space-between;align-items:center}.minimap-panel button{background:none;font-size:20px;color:var(--muted)}#minimap{display:block;width:195px;height:195px;image-rendering:pixelated}.minimap-panel p{font-size:.6rem;color:#e5a1a8;margin:7px 0 0;display:flex;justify-content:space-between}.minimap-panel p span{color:var(--mint)}.minimap-panel p em{color:var(--gold);font-style:normal}.overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#0d151d85;backdrop-filter:blur(5px)}.modal{width:min(510px,100%);max-height:90dvh;overflow:auto;padding:36px;background:#22302f;border:1px solid #8ea38a69;border-radius:8px;box-shadow:0 25px 100px #0007;position:relative}.modal::before{content:'';position:absolute;left:10px;top:10px;right:10px;bottom:10px;border:1px solid #a6c1a01b;border-radius:3px;pointer-events:none}.modal h2{font:normal 2.65rem Georgia,serif;line-height:1.1;margin:11px 0 18px;letter-spacing:-.025em}.modal .intro-title{font-size:3.6rem}.modal p{font-size:.91rem;line-height:1.75;color:#bdc8bc}.modal .subtitle{color:var(--gold);font:italic 1.15rem Georgia,serif;margin-top:-5px}.modal .big-paw{width:52px;height:52px;display:block;fill:#b9ddbc;margin-bottom:20px}.modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:4px;padding:13px 21px;font-size:.85rem;min-height:44px}.primary{background:var(--mint);color:#1c3530;font-weight:bold}.primary:hover{background:#d5edc8;color:#1c3530}.secondary{background:#ffffff08;border:1px solid #ffffff20;color:#d0d6c8}.modal .hint{font-size:.72rem;color:#91a799;margin:19px 0 0}.instruction-list{display:grid;grid-template-columns:75px 1fr;gap:10px;font-size:.81rem;line-height:1.5;color:#c2cbbf}.instruction-list dt,.instruction-list dd{margin:0}.chapter-list{display:grid;gap:10px;margin-top:20px}.chapter-card{position:relative;display:flex;text-align:left;align-items:center;gap:16px;padding:15px;background:#ffffff06;border:1px solid #9fb99735;border-radius:5px}.chapter-card:hover:not(:disabled){background:#ffffff10}.chapter-card .number{font:24px Georgia,serif;color:var(--gold)}.chapter-card strong{display:block;font:18px Georgia,serif;color:var(--ink)}.chapter-card small{display:block;margin-top:6px;font-size:.71rem;color:#a3b5a8}.chapter-card .chapter-state{margin-left:auto;font-size:.65rem;color:var(--mint)}.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.cat-card{background:#14272266;border:1px solid #a9c5a324;border-radius:4px;padding:12px 7px;text-align:center}.cat-card canvas{width:60px;height:50px;image-rendering:pixelated}.cat-card strong{display:block;font:17px Georgia,serif}.cat-card small{display:block;font-size:.6rem;color:#a3b5a8;margin-top:7px}.cat-card button{font-size:.65rem;color:var(--mint);padding:8px 4px 0;background:none}.touch-controls{display:none}.save-note{font-size:.65rem!important;color:#92a797!important}.ending-number{font:70px Georgia,serif;color:var(--mint)}
-@media(max-width:900px){.topbar{height:70px;left:20px;right:20px;gap:15px}.arcade-link{font-size:9px;letter-spacing:.05em}.arcade-link span{margin-left:8px}.wordmark{font-size:20px}.wordmark>span{font-size:7px}.location{left:20px;top:91px}.location h1{font-size:25px}.location p{max-width:220px;font-size:.7rem}.rescue-panel{right:20px;top:92px;width:160px}.rescue-panel .overline{font-size:8px}.rescue-total{margin:9px 0 12px}#rescued{font-size:34px}.rescue-label{font-size:.7rem}.rescue-label small{font-size:8px}.objective{left:20px;bottom:110px;max-width:250px}.objective p{font-size:.7rem}.bottom-bar{left:20px;right:20px;bottom:22px}.inventory{gap:9px}.inventory div>span:last-child{font-size:.7rem}.game-controls{gap:10px}.game-controls>span{display:none}.cat-alert{right:20px;top:242px;width:160px}.minimap-panel{right:20px;bottom:105px}.version{font-size:7px;right:20px}.context{bottom:118px}.inventory-divider{margin:0 2px}.bag-icon{display:none}#toast{top:80px;max-width:70vw;font-size:.73rem}}
-@media(pointer:coarse){.touch-controls{display:grid;position:absolute;bottom:106px;left:22px;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,40px);gap:3px;opacity:.8}.touch-controls button{background:#2e413ed9;border:1px solid #a7c6a45a;border-radius:5px;touch-action:none}.touch-controls [data-move=up]{grid-column:2}.touch-controls [data-move=left]{grid-column:1;grid-row:2}.touch-controls [data-move=down]{grid-column:2;grid-row:2}.touch-controls [data-move=right]{grid-column:3;grid-row:2}#touch-interact{position:absolute;left:calc(100vw - 104px);bottom:0;width:50px;height:50px;color:var(--gold)}.objective{bottom:210px;max-width:210px}.context{bottom:110px}.game-controls kbd{display:none}.game-controls #help kbd{display:inline-flex}.game-controls button{padding:8px 0}}
-@media(max-width:560px){.arcade-link{width:54px;line-height:1.5;font-size:8px}.arcade-link span{display:none}.topbar{gap:10px;left:15px;right:15px;height:65px}.top-actions{gap:6px}.icon-button{font-size:8px;padding:8px}.wordmark{font-size:18px;white-space:nowrap}.wordmark>span{font-size:6px}.location{left:15px;top:84px}.location h1{font-size:21px;margin:7px 0}.location p{max-width:170px;font-size:10px}.location .overline{font-size:8px}.room-status{font-size:9px;max-width:180px;margin-top:9px}.rescue-panel{right:15px;top:84px;width:113px}.rescue-panel>.overline{font-size:6px;letter-spacing:.1em}.rescue-label{font-size:11px}.rescue-label small{font-size:7px;line-height:1.4}.rescue-total{gap:7px;margin:7px 0 10px}.paw{display:none}.text-button{font-size:10px;padding-top:11px}#rescued{font-size:30px}.cat-alert{top:211px;right:15px;width:113px;font-size:10px}#cat-alert-condition{font-size:8px}.bottom-bar{left:15px;right:15px;gap:10px;bottom:22px}.inventory{gap:6px}.inventory .overline{font-size:7px}.inventory div>span:last-child{font-size:10px;max-width:115px;display:block}.inventory small{font-size:9px;margin-left:4px}.inventory-divider{margin:0 4px}.game-controls{gap:9px}.game-controls button{font-size:10px}.game-controls #feed{display:none}.objective .overline{font-size:8px}.objective p{font-size:10px}.objective-star{font-size:22px}.context{font-size:11px;max-width:calc(100vw - 160px);white-space:normal;padding:8px;bottom:113px;left:auto;right:17px;transform:none}.context kbd{display:none}.modal{padding:29px 25px}.modal h2{font-size:2.1rem}.modal .intro-title{font-size:3.1rem}.modal p{font-size:.82rem}.modal .hint{font-size:.65rem}.cat-grid{gap:7px}.cat-card{padding:9px 4px}.cat-card strong{font-size:15px}#toast{top:73px;max-width:90vw;font-size:.7rem}.version{font-size:6px}.minimap-panel{right:15px;bottom:105px}.objective{left:15px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.overlay{backdrop-filter:none}}
-.explore-button{pointer-events:auto;background:none;border-bottom:1px solid #a7cba059;color:var(--mint);font-size:.75rem;margin-top:9px;padding:0 0 4px}.explore-button:hover{border-color:var(--mint)}
-/* Keep the HUD readable when a large maze extends behind it. */
-.hud-panel,.objective{text-shadow:0 1px 5px #132024,0 0 18px #132024}.bottom-bar{background:linear-gradient(0deg,#172129ed,#172129a8);box-shadow:0 -16px 30px #1721294a}.location p{font-size:.875rem}.game-controls>span,.game-controls button,.text-button{font-size:.8rem}.objective p{font-size:.85rem}.room-status{font-size:.78rem}.context{font-size:.875rem}.rescue-panel .rescue-label small{font-size:.7rem}
-@media(max-width:560px){.location p{font-size:11px}.objective p{font-size:11px}.room-status{font-size:10px}.game-controls button,.text-button{font-size:11px}.rescue-panel .rescue-label small{font-size:8px}.context{font-size:12px}}
+:root{color-scheme:dark;--ink:#f5edd8;--muted:#a7b3b1;--mint:#b9ddbc;--gold:#efc581;--line:#ffffff20;font:16px 'Trebuchet MS',Verdana,sans-serif;background:#171c23;color:var(--ink)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px;user-select:none;-webkit-user-select:none}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:3px}a{color:inherit}[hidden]{display:none!important}
+#game{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);position:relative;width:100%;height:100%;height:100dvh;overflow:hidden;isolation:isolate;background:#171c23;user-select:none;-webkit-user-select:none}#game:fullscreen{width:100vw;height:100dvh}#game:-webkit-full-screen{width:100vw;height:100vh}#world{position:absolute;inset:0;width:100%;height:100%;outline:0;touch-action:none}
+.topbar{position:absolute;top:var(--safe-top);left:calc(16px + var(--safe-left));right:calc(16px + var(--safe-right));height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}.topbar>*{pointer-events:auto}.wordmark{font:bold 22px Georgia,serif;letter-spacing:.09em;line-height:1.2}.wordmark span{display:block;font:9px 'Trebuchet MS',sans-serif;letter-spacing:.16em;color:var(--mint);margin-top:4px}.fullscreen-button{display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#1c2b30db;font-size:14px}.fullscreen-button>span:first-child{font-size:25px;line-height:1}.hud-panel{position:absolute;pointer-events:none;text-shadow:0 1px 5px #132024,0 0 12px #132024}.location{top:calc(78px + var(--safe-top));left:calc(16px + var(--safe-left));right:calc(110px + var(--safe-right))}.overline{font-size:11px;font-weight:bold;letter-spacing:.13em;line-height:1.5;color:var(--mint)}.location h1{font:normal clamp(23px,4.5vw,30px) Georgia,serif;margin:6px 0;line-height:1.12}.location p{display:none}.room-status{display:flex;align-items:flex-start;gap:6px;font-size:13px;line-height:1.45;color:#d4dccc}.room-status>span:first-child{color:var(--gold)}.rescue-panel{right:calc(16px + var(--safe-right));top:calc(78px + var(--safe-top));width:76px;text-align:center;background:#1b2a2dd9;border:1px solid var(--line);border-radius:12px;padding:9px 8px}.rescue-panel strong{font:30px Georgia,serif}.rescue-panel span{font-size:13px;color:#b6c4b6}.rescue-panel .rescue-label{font-size:12px;display:block;margin-top:1px}.progress-track{height:3px;background:#ffffff16;margin-top:8px;overflow:hidden;border-radius:3px}.progress-track i{display:block;width:0;height:100%;background:var(--mint)}
+.cat-alert{position:absolute;top:calc(187px + var(--safe-top));left:calc(16px + var(--safe-left));width:min(245px,calc(100% - 32px));padding:10px 12px;background:#1b292edd;border:1px solid #e5c68c44;border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;pointer-events:none}#cat-alert-condition{margin-left:auto;color:var(--gold);font-size:12px}.hunger-track{width:100%;height:3px;background:#ffffff15}.hunger-track i{display:block;height:100%;background:var(--gold)}
+.bottom-bar{position:absolute;bottom:0;left:0;right:0;padding:10px calc(12px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(12px + var(--safe-left));background:linear-gradient(0deg,#172329fa 75%,#172329d9);border-top:1px solid var(--line);box-shadow:0 -10px 26px #13212840}.inventory{display:flex;justify-content:space-between;gap:14px;padding:0 6px 9px}.inventory .overline{font-size:10px;color:var(--muted);display:block;margin-bottom:4px}.inventory div>span:last-child{font-size:14px;line-height:1.35}.inventory small{font-size:12px;color:var(--mint);margin-left:7px}.food-inventory{text-align:right;flex-shrink:0}.game-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.game-controls button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;min-height:50px;background:#ffffff07;border:1px solid var(--line);border-radius:11px}.game-controls button>span{font-size:21px;color:var(--mint)}.game-controls button:active{background:#40554b}
+.objective{position:absolute;left:calc(16px + var(--safe-left));right:calc(16px + var(--safe-right));bottom:calc(142px + var(--safe-bottom));pointer-events:none;display:flex;justify-content:center;text-align:center}.objective p{font-size:13px;line-height:1.4;color:#d4decd;margin:0;text-shadow:0 1px 8px #101b20}.explore-button{pointer-events:auto;min-height:46px;padding:10px 20px;margin-top:8px;background:#203d36f0;color:var(--mint);border:1px solid #a7cba069;border-radius:12px;font-size:15px}.move-hint{position:absolute;left:calc(24px + var(--safe-left));bottom:calc(235px + var(--safe-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;color:#c0cfbf;font-size:12px;pointer-events:none;text-shadow:0 1px 5px #132024;opacity:.75}.hint-stick{height:58px;width:58px;border:1px dashed #c6dfbe80;border-radius:50%;display:grid;place-items:center;background:#29433b55}.hint-stick:after{content:'';width:22px;height:22px;border:1px solid #d5e7c9;border-radius:50%;background:#acc8a965}.joystick{position:absolute;z-index:3;pointer-events:none;width:120px;height:120px;transform:translate(-50%,-50%)}.joystick-ring{position:absolute;inset:0;border:2px solid #d7e9c66b;border-radius:50%;background:#1e3a3573;box-shadow:0 0 0 8px #b8d3b510,inset 0 0 26px #13242a44}.joystick-ring:before,.joystick-ring:after{content:'';position:absolute;background:#d7e9c62a;left:50%;top:12px;bottom:12px;width:1px}.joystick-ring:after{transform:rotate(90deg)}.joystick-thumb{position:absolute;left:50%;top:50%;width:47px;height:47px;border-radius:50%;background:#c4dfbfcf;border:2px solid #edf4d4;transform:translate(-50%,-50%);box-shadow:0 4px 16px #0c1b2259}
+.action-prompt{position:absolute;right:calc(16px + var(--safe-right));bottom:calc(159px + var(--safe-bottom));width:min(260px,calc(100% - 32px));padding:14px;background:#233a34f5;border:1px solid #c0d5ad9c;border-radius:16px;box-shadow:0 12px 35px #0d1d2266;z-index:2;animation:pop-in .18s ease-out}.action-prompt h2{font:23px Georgia,serif;margin:4px 0 7px;line-height:1.15}.action-prompt p{font-size:14px;line-height:1.45;color:#c6d3bf;margin:0 0 12px}.action-prompt .overline{font-size:10px;color:var(--gold)}.prompt-actions{display:flex;flex-wrap:wrap;gap:8px}.prompt-actions button{flex:1;padding:12px 10px;font-size:15px;white-space:nowrap}#context{touch-action:none}#context.holding{background:#eddfac}#game.has-prompt .objective{display:none}#game.has-prompt .move-hint{max-width:110px;left:calc(14px + var(--safe-left));bottom:calc(180px + var(--safe-bottom))}
+#toast{position:absolute;z-index:20;top:calc(70px + var(--safe-top));left:50%;transform:translate(-50%,-6px);width:max-content;max-width:min(420px,calc(100% - 28px));padding:12px 16px;background:#23372ef5;border:1px solid #b9d4a775;border-radius:12px;font-size:14px;line-height:1.5;text-align:center;box-shadow:0 8px 26px #0c1b2244;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}#toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:absolute;inset:0;z-index:10;padding:calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));display:flex;justify-content:center;align-items:center;background:#0d151da8;backdrop-filter:blur(5px)}.modal{width:min(470px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:26px 22px;background:#22352f;border:1px solid #98b28a80;border-radius:22px;box-shadow:0 25px 80px #0006}.modal h2{font:normal 32px Georgia,serif;line-height:1.1;margin:11px 0 16px}.modal .intro-title{font-size:48px}.modal p{font-size:16px;line-height:1.6;color:#c3d0bf}.modal .subtitle{color:var(--gold);font:italic 20px Georgia,serif}.modal .big-paw{width:40px;height:40px;fill:var(--mint);margin:16px 0}.modal-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:11px;padding:13px 16px;font-size:16px;min-height:48px}.primary{background:var(--mint);color:#1c3530;font-weight:bold}.primary:active{background:#e1f0cb}.secondary{background:#ffffff08;border:1px solid #ffffff28;color:#d6dfd0}.modal-actions>.primary{width:100%}.modal-actions>.secondary{flex:1 1 130px}.modal .hint,.modal .save-note{font-size:14px;line-height:1.5;color:#a9bda5}.instruction-list{display:grid;grid-template-columns:75px 1fr;gap:14px;font-size:15px;line-height:1.5}.instruction-list dt{color:var(--mint);font-weight:bold}.instruction-list dt,.instruction-list dd{margin:0}.chapter-list{display:grid;gap:10px}.chapter-card{display:flex;align-items:center;gap:11px;text-align:left;padding:16px 12px;background:#ffffff08;border:1px solid #9fb99750;border-radius:13px}.chapter-card .number{font:23px Georgia,serif;color:var(--gold)}.chapter-card strong{display:block;font:20px Georgia,serif}.chapter-card small{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#b5c8b2}.chapter-state{margin-left:auto;font-size:10px;color:var(--mint)}.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.cat-card{background:#14272266;border:1px solid #a9c5a337;border-radius:11px;padding:9px 4px;text-align:center}.cat-card canvas{width:60px;height:50px;image-rendering:pixelated}.cat-card strong{display:block;font:19px Georgia,serif}.cat-card small{display:block;font-size:12px;line-height:1.35;color:#b0c2a9;margin-top:6px}.cat-card button{font-size:13px;color:var(--mint);padding:9px 2px;background:none;min-height:44px;width:100%}.ending-number{font:68px Georgia,serif;color:var(--mint)}#minimap{width:100%;height:auto;display:block;image-rendering:pixelated;background:#19292a;border-radius:12px}.map-key{display:flex;justify-content:space-between;gap:8px;font-size:13px!important}.map-key span:first-child{color:#efa2aa}.map-key span:nth-child(2){color:var(--mint)}.map-key span:nth-child(3){color:var(--gold)}
+@keyframes pop-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* One touch interface at every size; landscape only repositions the same controls. */
+@media(orientation:landscape) and (max-height:600px){.topbar{height:50px}.wordmark{font-size:19px}.wordmark span{display:none}.location{top:calc(57px + var(--safe-top));right:auto;max-width:300px}.location .overline{display:none}.location h1{font-size:23px;margin:3px 0 5px}.room-status{font-size:12px}.rescue-panel{top:calc(60px + var(--safe-top));width:64px;padding:6px}.rescue-panel strong{font-size:25px}.rescue-panel .rescue-label{font-size:11px}.bottom-bar{display:flex;align-items:center;gap:16px;padding-top:8px;padding-bottom:calc(8px + var(--safe-bottom))}.inventory{flex:1;padding-bottom:0}.game-controls{flex:1.25}.game-controls button{min-width:52px;min-height:46px;gap:5px}.game-controls button>span{font-size:18px}.objective{bottom:calc(80px + var(--safe-bottom));text-align:left;right:auto;max-width:260px}.objective p{display:none}.explore-button{margin-top:0;min-height:44px;padding:8px 15px}.move-hint{bottom:calc(140px + var(--safe-bottom));left:calc(60px + var(--safe-left));font-size:11px;gap:6px}.hint-stick{width:44px;height:44px}.action-prompt{bottom:calc(83px + var(--safe-bottom));width:235px;padding:11px}.action-prompt h2{font-size:21px}.action-prompt p{font-size:13px;margin-bottom:8px}.action-prompt .overline{display:none}.prompt-actions button{min-height:44px;font-size:14px;padding:10px 8px}.cat-alert{top:calc(124px + var(--safe-top));width:220px;padding:7px 10px}.modal{padding:20px;max-width:520px}.modal .big-paw{display:none}.modal .intro-title{font-size:35px}.modal p{font-size:15px}.modal-actions{margin-top:14px}#game.has-prompt .move-hint{bottom:calc(115px + var(--safe-bottom));left:calc(50px + var(--safe-left))}}
+@media(max-width:360px){.topbar{left:12px;right:12px}.wordmark{font-size:20px}.fullscreen-button{font-size:13px;padding:8px}.location{left:12px;right:100px}.location h1{font-size:22px}.location .overline{font-size:10px}.rescue-panel{right:12px;width:72px}.game-controls button{font-size:13px;gap:5px}.game-controls button>span{font-size:18px}.inventory div>span:last-child{font-size:13px}.action-prompt{width:225px;right:12px}.action-prompt p{font-size:13px}.modal{padding:22px 17px}.modal .intro-title{font-size:42px}.cat-card small{font-size:11px}#game.has-prompt .move-hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.overlay{backdrop-filter:none}}
+.wordmark{text-decoration:none;display:flex;flex-direction:column;justify-content:center;min-height:44px}
+/* Short portrait phones keep the character above a compact action card. */
+@media(orientation:portrait) and (max-height:700px){.action-prompt{bottom:calc(137px + var(--safe-bottom));padding:12px}.action-prompt .overline,.action-prompt p{display:none}.action-prompt h2{font-size:22px;margin:0 0 10px}.cat-alert{padding:6px 10px;top:calc(177px + var(--safe-top))}#game.has-prompt .cat-alert{display:none}.move-hint{bottom:calc(223px + var(--safe-bottom))}.objective{bottom:calc(132px + var(--safe-bottom))}.modal .big-paw{display:none}.modal .intro-title{font-size:36px}.modal h2{font-size:28px}.modal{padding:21px 18px}.modal p{font-size:15px;margin:12px 0}}
 
 </style>
 </head>
 <body>
-<main id="game" aria-label="Cat Lady game">
-<canvas id="world" tabindex="0" aria-label="Isometric house. WASD or arrows to move, or click the floor. E interacts, F feeds, Q listens, M opens the map, Escape pauses."></canvas>
-<header class="topbar"><a class="arcade-link" href="../../index.html">AFTER HOURS <span>/</span></a><div class="wordmark">CAT LADY<span>A LITTLE ROOM FOR HOPE</span></div><div class="top-actions"><button id="sound" class="icon-button" aria-label="Enable sound">SOUND OFF</button><button id="pause" class="icon-button" aria-label="Pause game">Ⅱ</button></div></header>
-<section class="location hud-panel" aria-label="Current location"><div class="overline" id="chapter">A CORNER OF YOUR OWN</div><h1 id="room-name">The sanctuary</h1><p id="room-description">A little less clutter. A little more hope.</p><div class="room-status"><span class="tiny-paw">✦</span><span id="room-status">Safe here. Take your time.</span></div></section>
-<aside class="rescue-panel hud-panel" aria-label="Rescue progress"><div class="overline">EVERY LITTLE LIFE COUNTS</div><div class="rescue-total"><span id="rescued">0</span><span class="rescue-label">cats home<small>9 to find in this chapter</small></span><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8"/><ellipse cx="8" cy="18" rx="4" ry="6" transform="rotate(-25 8 18)"/><ellipse cx="16" cy="10" rx="4" ry="6"/><ellipse cx="26" cy="11" rx="4" ry="6"/><ellipse cx="33" cy="20" rx="4" ry="6" transform="rotate(25 33 20)"/></svg></div><div class="progress-track"><i id="rescue-progress"></i></div><button id="journal-button" class="text-button">Meet your cats <kbd>J</kbd></button></aside>
-<section id="objective" class="objective"><span class="objective-star">◇</span><div><span class="overline">ONE SMALL STEP</span><p id="objective-text">Explore the house. Someone is waiting.</p></div></section>
-<div id="cat-alert" class="cat-alert" hidden><span id="cat-alert-name"></span><span class="hunger-track"><i id="cat-hunger"></i></span><span id="cat-alert-condition"></span></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<button id="context" class="context" hidden><kbd>E</kbd><span id="context-label">Interact</span></button>
-<aside id="minimap-panel" class="minimap-panel" hidden><div class="overline">HOUSE NOTES <button id="map-close" aria-label="Close map">×</button></div><canvas id="minimap" width="230" height="230" aria-label="Map: cream paths, teal home, gold cats, pink player"></canvas><p>● You <span>● Home</span> <em>● Cat</em></p></aside>
-<footer class="bottom-bar"><div class="inventory"><span class="bag-icon" aria-hidden="true">▧</span><div><span class="overline">IN YOUR ARMS</span><span id="carrying">No passengers yet <small>0 / 2</small></span></div><span class="inventory-divider"></span><div><span class="overline">CAT FOOD</span><span id="food">4 tins</span></div></div><nav class="game-controls" aria-label="Game controls"><span><kbd>W A S D</kbd> Move</span><button id="listen"><kbd>Q</kbd> Listen</button><button id="feed"><kbd>F</kbd> Feed</button><button id="map-button"><kbd>M</kbd> Map</button><button id="help"><kbd>?</kbd></button></nav></footer>
-<div class="touch-controls" aria-label="Touch movement"><button data-move="up" aria-label="Move up">▲</button><button data-move="left" aria-label="Move left">◀</button><button data-move="down" aria-label="Move down">▼</button><button data-move="right" aria-label="Move right">▶</button><button id="touch-interact">E</button></div>
+<main id="game" aria-label="Cat Lady mobile game">
+<canvas id="world" tabindex="0" aria-label="Drag anywhere on the playfield to move with the floating joystick. Release to stop. Tap nearby action prompts to interact."></canvas>
+<header class="topbar"><a class="wordmark" href="../../index.html" aria-label="Return to arcade">CAT LADY<span>A LITTLE ROOM FOR HOPE</span></a><button id="fullscreen" class="fullscreen-button" aria-label="Enter fullscreen" aria-pressed="false"><span aria-hidden="true">⛶</span><span class="fullscreen-label">Fullscreen</span></button></header>
+<section class="location hud-panel" aria-label="Current location"><div class="overline" id="chapter">A CORNER OF YOUR OWN</div><h1 id="room-name">The sanctuary</h1><p id="room-description">A little less clutter. A little more hope.</p><div class="room-status"><span aria-hidden="true">✦</span><span id="room-status">Safe here. Take your time.</span></div></section>
+<aside class="rescue-panel hud-panel" aria-label="Rescue progress"><div><strong id="rescued">0</strong><span> / 9</span></div><span class="rescue-label">cats home</span><div class="progress-track"><i id="rescue-progress"></i></div></aside>
+<div id="cat-alert" class="cat-alert" hidden><span id="cat-alert-name"></span><span id="cat-alert-condition"></span><span class="hunger-track"><i id="cat-hunger"></i></span></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<section id="objective" class="objective"><div><p id="objective-text">Someone is waiting.</p></div></section>
+<section id="action-prompt" class="action-prompt" aria-label="Nearby interaction" hidden><div class="overline" id="prompt-kind">NEARBY</div><h2 id="prompt-title">A small discovery</h2><p id="prompt-detail"></p><div class="prompt-actions"><button id="context" class="primary"><span id="context-label">Interact</span></button><button id="feed" class="secondary" hidden>Leave food</button></div></section>
+<div id="joystick" class="joystick" aria-hidden="true" hidden><div class="joystick-ring"></div><div id="joystick-thumb" class="joystick-thumb"></div></div>
+<div id="move-hint" class="move-hint" aria-hidden="true"><span class="hint-stick"></span>Touch & drag to move</div>
+<footer class="bottom-bar"><div class="inventory"><div><span class="overline">IN YOUR ARMS</span><span id="carrying">No passengers <small>0 / 2</small></span></div><div class="food-inventory"><span class="overline">CAT FOOD</span><span id="food">4 tins</span></div></div><nav class="game-controls" aria-label="Game controls"><button id="listen"><span aria-hidden="true">♪</span>Listen</button><button id="map-button"><span aria-hidden="true">▧</span>Map</button><button id="journal-button"><span aria-hidden="true">♡</span>Cats</button><button id="pause" aria-label="Open game menu"><span aria-hidden="true">☰</span>Menu</button></nav></footer>
 <div id="overlay" class="overlay"><section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section></div>
-<div class="version">A LITTLE ROOM FOR HOPE · PROTOTYPE 0.1</div>
 </main><script type="module">
 const VERSION = 1;
 const MAX_FOOD = 4;
@@ -86,13 +94,13 @@ function say(game,message,type='note'){game.message=message;game.event++;game.ev
 function reveal(game){const room=currentRoom(game),seen=new Set(room.revealed);for(let y=Math.max(0,Math.floor(game.player.y)-4);y<Math.min(room.size,game.player.y+5);y++)for(let x=Math.max(0,Math.floor(game.player.x)-4);x<Math.min(room.size,game.player.x+5);x++)if(distance(game.player,{x:x+.5,y:y+.5})<4.8||game.scene==='home')seen.add(key(x,y));room.revealed=[...seen];for(const cat of room.cats)if(distance(game.player,cat)<3.6)cat.discovered=true;}
 function movePlayer(game,dx,dy,dt){if(game.phase!=='playing')return;const room=currentRoom(game),p=game.player,length=Math.hypot(dx,dy);if(!length)return;const step=Math.min(dt,.05)*2.65/length,r=.19,can=(x,y)=>[[-r,-r],[r,-r],[-r,r],[r,r]].every(([a,b])=>walkable(room,x+a,y+b));if(can(p.x+dx*step,p.y))p.x+=dx*step;if(can(p.x,p.y+dy*step))p.y+=dy*step;if(dx-dy)p.facing=dx-dy>0?1:-1;game.steps+=step;reveal(game);}
 function tick(game,dt){if(game.phase!=='playing'||game.scene==='home')return;const room=currentRoom(game);room.elapsed+=dt;for(const cat of room.cats)if(cat.status==='waiting'){cat.hunger=Math.max(0,cat.hunger-WINGS[game.scene].decay*dt);if(cat.hunger<=0){game.phase='failed';say(game,`${CATS[cat.id].name} ran out of time. Try this wing again.`,'failed');return;}}}
-function enterWing(game,index){if(!Number.isInteger(index)||index<0||index>=WINGS.length||index>game.unlocked||game.scene!=='home'||game.phase!=='playing')return false;game.scene=index;game.player={...game.rooms[index].entrance,facing:1};reveal(game);say(game,'Listen closely. Press Q to follow the nearest meow.','door');return true;}
+function enterWing(game,index){if(!Number.isInteger(index)||index<0||index>=WINGS.length||index>game.unlocked||game.scene!=='home'||game.phase!=='playing')return false;game.scene=index;game.player={...game.rooms[index].entrance,facing:1};reveal(game);say(game,'Listen closely. Tap Listen to follow the nearest meow.','door');return true;}
 function returnHome(game){if(game.scene==='home')return;const room=currentRoom(game),passengers=[...game.carrying];for(const id of passengers){if(!game.safe.includes(id))game.safe.push(id);room.cats.find(c=>c.id===id).status='safe';}game.carrying=[];if(room.cats.every(c=>c.status==='safe'))game.unlocked=Math.min(2,Math.max(game.unlocked,game.scene+1));game.scene='home';game.player={x:7.5,y:3.5,facing:-1};game.food=MAX_FOOD;game.phase=game.safe.length===CATS.length?'won':'playing';reveal(game);say(game,passengers.length?`${passengers.map(id=>CATS[id].name).join(' & ')} ${passengers.length===1?'is':'are'} home. Bowls full. Safe at last.`:'Home again. Your food bag is restocked.','home');}
 function homeCatPosition(game,id,time=0){const index=game.safe.indexOf(id),spots=[[4.5,5.5],[6.5,6.5],[3.5,6.5],[6.5,4.5],[4.5,7.5],[7.5,5.5],[5.5,4.5],[6.5,8.5],[3.5,5.5]],[x,y]=spots[Math.max(0,index)%spots.length];return{x:x+Math.sin(time*.35+id*3)*.24,y:y+Math.cos(time*.28+id)*.2};}
 function reachable(room,from,to){const steps=Math.ceil(distance(from,to)*10);for(let i=1;i<=steps;i++){const t=i/steps;if(!walkable(room,from.x+(to.x-from.x)*t,from.y+(to.y-from.y)*t))return false;}return true;}
 function nearCat(game,range=1.6){if(game.scene==='home')return null;const room=currentRoom(game);return room.cats.filter(c=>c.status==='waiting'&&distance(game.player,c)<range&&reachable(room,game.player,c)).sort((a,b)=>distance(game.player,a)-distance(game.player,b))[0]||null;}
 function contextAction(game){const room=currentRoom(game),p=game.player;if(game.scene==='home'){for(const id of game.safe)if(distance(p,homeCatPosition(game,id))<1.1)return{type:'pet',id,label:`Pet ${CATS[id].name}`};if(distance(p,{x:8.5,y:2.5})<1.5)return{type:'wings',label:'Explore the house'};if(distance(p,{x:1.5,y:7.5})<1.5)return{type:'restock',label:'Refill the food bag'};return null;}
-  const cat=nearCat(game);if(cat)return{type:'rescue',id:cat.id,label:game.carrying.length<CAPACITY?`Rescue ${CATS[cat.id].name}`:`Arms full · F to feed ${CATS[cat.id].name}`};
+  const cat=nearCat(game);if(cat)return{type:'rescue',id:cat.id,label:game.carrying.length<CAPACITY?`Rescue ${CATS[cat.id].name}`:`Arms full · Feed ${CATS[cat.id].name}`};
   if(distance(p,room.entrance)<1.3)return{type:'home',label:game.carrying.length?'Bring your cats home':'Return to the sanctuary'};
   for(const food of room.food)if(!food.taken&&distance(p,food)<1.3&&reachable(room,p,food))return{type:'food',food,label:'Collect cat food'};
   const candidates=[];for(let y=Math.floor(p.y)-1;y<=Math.floor(p.y)+1;y++)for(let x=Math.floor(p.x)-1;x<=Math.floor(p.x)+1;x++)if(tileAt(room,x,y)==='J'&&distance(p,{x:x+.5,y:y+.5})<1.55)candidates.push({x,y});
@@ -100,7 +108,7 @@ function contextAction(game){const room=currentRoom(game),p=game.player;if(game.
 }
 function petCat(game,id){if(!game.safe.includes(id))return false;game.pets[id]=(game.pets[id]||0)+1;say(game,CATS[id].pet,'pet');return true;}
 function interact(game){if(game.phase!=='playing')return null;const action=contextAction(game);if(!action)return null;const room=currentRoom(game);
-  if(action.type==='rescue'){if(game.carrying.length>=CAPACITY){say(game,'Your arms are full. Take these two home, or press F to leave food.');return action;}const cat=room.cats.find(c=>c.id===action.id);cat.status='carried';game.carrying.push(cat.id);say(game,`${CATS[cat.id].name} is safe in your arms. Follow the mint trail home.`,'rescue');}
+  if(action.type==='rescue'){if(game.carrying.length>=CAPACITY){say(game,'Your arms are full. Take these two home, or tap Leave food.');return action;}const cat=room.cats.find(c=>c.id===action.id);cat.status='carried';game.carrying.push(cat.id);say(game,`${CATS[cat.id].name} is safe in your arms. Follow the mint trail home.`,'rescue');}
   else if(action.type==='home')returnHome(game);
   else if(action.type==='clear'){const k=key(action.x,action.y);room.clutter[k]--;if(room.clutter[k]<=0){room.tiles[action.y][action.x]='.';delete room.clutter[k];game.cleared++;say(game,'One less pile. One more way through.','clear');}else say(game,'It shifts a little. Keep pulling.','pull');}
   else if(action.type==='food'){if(game.food>=MAX_FOOD)say(game,'Your food bag is full. Leave this tin for later.');else{action.food.taken=true;game.food=Math.min(MAX_FOOD,game.food+2);say(game,'Found a couple of tins. Someone will be grateful.','food');}}
@@ -146,16 +154,17 @@ function clutter(c,x,y,variant,clearable=false){shadow(c,x+.5,y+.5,24,9);const h
 function label(c,x,y,text,color='#b9ddbc'){c.font='9px Trebuchet MS';c.textAlign='center';const w=c.measureText(text).width+16;rect(c,x-w/2,y-11,w,18,'#142126e8');c.strokeStyle='#a5bda337';c.lineWidth=.7;c.strokeRect(x-w/2,y-11,w,18);c.fillStyle=color;c.fillText(text,x,y+1);}
 class Renderer{
  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.camera={x:0,y:0};this.scene=null;this.time=0;this.effects=[];this.target=null;this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;this.resize();}
- resize(){this.width=this.canvas.clientWidth;this.height=this.canvas.clientHeight;this.dpr=Math.min(devicePixelRatio||1,2);this.canvas.width=Math.round(this.width*this.dpr);this.canvas.height=Math.round(this.height*this.dpr);this.ctx.imageSmoothingEnabled=false;}
- toScreen(x,y,z=0){const p=project(x,y,z);return{x:this.width/2+(p.x-this.camera.x)*this.zoom,y:this.height*.54+(p.y-this.camera.y)*this.zoom};}
- toWorld(x,y){const sx=(x-this.width/2)/this.zoom+this.camera.x,sy=(y-this.height*.54)/this.zoom+this.camera.y;return{x:(sx/32+sy/16)/2,y:(sy/16-sx/32)/2};}
+ resize(){this.width=this.canvas.clientWidth;this.height=this.canvas.clientHeight;this.screenY=this.width<600&&this.height<700?this.height*.45:this.height*.54;this.dpr=Math.min(devicePixelRatio||1,2);this.canvas.width=Math.round(this.width*this.dpr);this.canvas.height=Math.round(this.height*this.dpr);this.ctx.imageSmoothingEnabled=false;}
+ toScreen(x,y,z=0){const p=project(x,y,z);return{x:this.width/2+(p.x-this.camera.x)*this.zoom,y:this.screenY+(p.y-this.camera.y)*this.zoom};}
+ toWorld(x,y){const sx=(x-this.width/2)/this.zoom+this.camera.x,sy=(y-this.screenY)/this.zoom+this.camera.y;return{x:(sx/32+sy/16)/2,y:(sy/16-sx/32)/2};}
  effect(game,type){this.effects.push({x:game.player.x,y:game.player.y,type,life:1.8});}
  render(game,dt,moving=false){this.time+=this.reduced?0:dt;const c=this.ctx,home=game.scene==='home',room=currentRoom(game),n=room.size;
-  this.zoom=home?Math.min(1.6,Math.max(.53,Math.min(this.width/880,(this.height-200)/430))):this.width<600?1.18:1.65;
-  const goal=home?project(5.5,5.1,14):project(game.player.x,game.player.y,15);if(this.scene!==game.scene){this.camera={...goal};this.scene=game.scene;this.effects=[];}this.camera.x+=(goal.x-this.camera.x)*Math.min(1,dt*7);this.camera.y+=(goal.y-this.camera.y)*Math.min(1,dt*7);
+  const compact=this.width<700||this.height<500;
+  this.zoom=compact?(this.height<500?1.1:1.25):home?Math.min(1.6,Math.max(.53,Math.min(this.width/880,(this.height-200)/430))):1.65;
+  const goal=home&&!compact?project(5.5,5.1,14):project(game.player.x,game.player.y,15);if(this.scene!==game.scene){this.camera={...goal};this.scene=game.scene;this.effects=[];}this.camera.x+=(goal.x-this.camera.x)*Math.min(1,dt*7);this.camera.y+=(goal.y-this.camera.y)*Math.min(1,dt*7);
   c.setTransform(this.dpr,0,0,this.dpr,0,0);c.fillStyle='#171f27';c.fillRect(0,0,this.width,this.height);
   const glow=c.createRadialGradient(this.width*.5,this.height*.52,50,this.width*.5,this.height*.52,this.width*.7);glow.addColorStop(0,home?'#354441':'#2b343a');glow.addColorStop(1,'#141b24');c.fillStyle=glow;c.fillRect(0,0,this.width,this.height);
-  c.save();c.translate(this.width/2,this.height*.54);c.scale(this.zoom,this.zoom);c.translate(-this.camera.x,-this.camera.y);
+  c.save();c.translate(this.width/2,this.screenY);c.scale(this.zoom,this.zoom);c.translate(-this.camera.x,-this.camera.y);
   const visible=new Set(room.revealed);box(c,0,0,n,n,13,['#665d4f','#343b3a','#424a43'],-13);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const seen=home||visible.has(key(x,y)),h=hash(x,y);let color=home?(h>.5?'#99866a':'#8e7d64'):game.scene===1?((x+y)%2?'#7d8473':'#929382'):game.scene===2?(h>.5?'#8d796a':'#806c60'):(h>.5?'#988576':'#8b786b');if(!seen)color='#414a48';diamond(c,x,y,1,1,0,color,'#292b282e');if(seen){diamond(c,x+.02,y+.5,.96,.012,.2,'#453d3333');diamond(c,x+.25,y+.08,.4,.015,.3,'#e2cfad18');}}
   if(home)this.homeFloor(c,game);
@@ -200,52 +209,274 @@ class Renderer{
  minimap(canvas,game){const c=canvas.getContext('2d'),room=currentRoom(game),size=canvas.width,cell=(size-14)/room.size,seen=new Set(room.revealed);c.clearRect(0,0,size,size);for(let y=0;y<room.size;y++)for(let x=0;x<room.size;x++){if(game.scene!=='home'&&!seen.has(key(x,y)))continue;const tile=room.tiles[y][x];c.fillStyle=tile==='#'?'#34433f':tile==='J'?'#b18b62':tile==='D'?'#b9ddbc':'#999d83';c.fillRect(7+x*cell,7+y*cell,cell-1,cell-1);}for(const cat of room.cats)if(cat.status==='waiting'&&cat.discovered){c.fillStyle='#efc581';c.fillRect(7+cat.x*cell-3,7+cat.y*cell-3,6,6);}for(const id of game.safe)if(game.scene==='home'){const p=homeCatPosition(game,id);c.fillStyle='#efc581';c.fillRect(7+p.x*cell-2,7+p.y*cell-2,4,4);}c.fillStyle='#efa2aa';c.beginPath();c.arc(7+game.player.x*cell,7+game.player.y*cell,4,0,Math.PI*2);c.fill();}
 }
 
+// Screen-space input, with a radial dead zone and a circular speed limit.
+function joystickVector(dx, dy, radius = 42, deadZone = .14) {
+  if (![dx, dy, radius, deadZone].every(Number.isFinite) || radius <= 0 || deadZone < 0 || deadZone >= 1) return { x: 0, y: 0 };
+  const length = Math.hypot(dx, dy);
+  if (length <= radius * deadZone) return { x: 0, y: 0 };
+  const strength = (Math.min(1, length / radius) - deadZone) / (1 - deadZone);
+  return { x: dx / length * strength, y: dy / length * strength };
+}
+
+function createFloatingJoystick({ surface, container, base, thumb, canStart, onStart = () => {} }) {
+  let pointer = null;
+  let origin = { x: 0, y: 0 };
+  let vector = { x: 0, y: 0 };
+  const radius = 42;
+
+  function clear() {
+    const previous = pointer;
+    pointer = null;
+    vector = { x: 0, y: 0 };
+    base.hidden = true;
+    thumb.style.transform = 'translate(-50%, -50%)';
+    if (previous !== null && surface.hasPointerCapture(previous)) surface.releasePointerCapture(previous);
+  }
+
+  function move(event) {
+    if (event.pointerId !== pointer) return;
+    event.preventDefault();
+    const dx = event.clientX - origin.x, dy = event.clientY - origin.y;
+    vector = joystickVector(dx, dy, radius);
+    const length = Math.hypot(dx, dy), clamp = length > radius ? radius / length : 1;
+    thumb.style.transform = `translate(-50%, -50%) translate(${dx * clamp}px, ${dy * clamp}px)`;
+  }
+
+  function start(event) {
+    if (pointer !== null || event.button !== 0 || !canStart()) return;
+    event.preventDefault();
+    const bounds = container.getBoundingClientRect();
+    origin = { x: event.clientX, y: event.clientY };
+    base.style.left = `${origin.x - bounds.left}px`;
+    base.style.top = `${origin.y - bounds.top}px`;
+    base.hidden = false;
+    pointer = event.pointerId;
+    surface.setPointerCapture(pointer);
+    onStart();
+    move(event);
+  }
+
+  function end(event) { if (event.pointerId === pointer) clear(); }
+  const listeners = { pointerdown: start, pointermove: move, pointerup: end, pointercancel: end, lostpointercapture: end };
+  for (const [name, handler] of Object.entries(listeners)) surface.addEventListener(name, handler);
+  return {
+    read: () => ({ ...vector }),
+    clear,
+    dispose() {
+      clear();
+      for (const [name, handler] of Object.entries(listeners)) surface.removeEventListener(name, handler);
+    },
+  };
+}
+
+// Browser state is authoritative: only fullscreenchange changes the button state.
+function createFullscreenControl({ element, document: doc, onChange, onUnavailable }) {
+  const isActive = () => doc.fullscreenElement === element || doc.webkitFullscreenElement === element;
+  const sync = () => onChange(isActive());
+  const unsupported = 'Fullscreen is not available in this browser. You can keep playing here.';
+  let busy = false;
+  async function toggle() {
+    if (busy) return;
+    const active = isActive();
+    const operation = active ? doc.exitFullscreen || doc.webkitExitFullscreen : element.requestFullscreen || element.webkitRequestFullscreen;
+    if (!operation || (!active && (doc.fullscreenEnabled === false || doc.webkitFullscreenEnabled === false))) {
+      onUnavailable(unsupported);
+      return;
+    }
+    busy = true;
+    try {
+      await operation.call(active ? doc : element);
+      sync();
+    } catch {
+      onUnavailable('The browser could not open fullscreen. Try opening the game directly in your mobile browser.');
+    } finally {
+      busy = false;
+    }
+  }
+  for (const event of ['fullscreenchange', 'webkitfullscreenchange']) doc.addEventListener(event, sync);
+  sync();
+  return { toggle, isActive };
+}
+
 const $=id=>document.getElementById(id),canvas=$('world'),renderer=new Renderer(canvas),SAVE='cat-lady.save.v1';
 let game=createGame(),hasSave=false,saveAvailable=true;
 try{const saved=restore(localStorage.getItem(SAVE));if(saved){game=saved;hasSave=true;}}catch{saveAvailable=false;}
-let modalType='intro',started=false,route=[],pendingAction=false,keys=new Set(),sound=false,audio=null,last=performance.now(),saveClock=0,uiClock=0,lastEvent=game.event,toastTimer=0,heldAction=0;
+let modalType='intro',started=false,sound=false,audio=null,last=performance.now(),saveClock=0,uiClock=0,lastEvent=game.event,toastTimer=0,hold=null,suppressClick=false,hasMoved=false;
+let joystick=null,fullscreen=null;
+function resetInput(){joystick?.clear();if(hold){const id=hold.id;hold=null;if($('context').hasPointerCapture(id))$('context').releasePointerCapture(id);}$('context').classList.remove('holding');suppressClick=false;}
+
 function save(){if(!started)return;try{localStorage.setItem(SAVE,serialize(game));}catch{if(saveAvailable){saveAvailable=false;say(game,'Saving is unavailable in this browser. Keep this tab open to preserve your progress.');}}}
 function tone(freq,duration=.13,type='sine',gain=.045,delay=0){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*.8,t+duration);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+duration+.03);}catch{sound=false;}}
 function chime(type){if(['rescue','home'].includes(type)){[392,494,587,784].forEach((f,i)=>tone(f,.22,'sine',.04,i*.09));}else if(type==='pet'||type==='meow'){tone(620,.2,'triangle',.035);tone(800,.15,'sine',.03,.13);}else if(type==='clear'||type==='pull'){tone(130,.1,'triangle',.06);}else if(type==='food')tone(800,.14);else if(type==='door')tone(260,.3,'sine',.04);}
-function openModal(type,html){modalType=type;keys.clear();route=[];renderer.target=null;$('overlay').hidden=false;$('modal').innerHTML=html;$('world').setAttribute('aria-hidden','true');for(const child of $('game').children)if(child.id!=='overlay')child.inert=true;requestAnimationFrame(()=>$('modal').querySelector('button:not(:disabled),a')?.focus());}
+function openModal(type,html){modalType=type;resetInput();$('action-prompt').hidden=true;$('game').classList.remove('has-prompt');$('overlay').hidden=false;$('modal').innerHTML=html;$('world').setAttribute('aria-hidden','true');for(const child of $('game').children)if(child.id!=='overlay')child.inert=true;requestAnimationFrame(()=>$('modal').querySelector('button:not(:disabled),a')?.focus());}
 function closeModal(){modalType=null;$('overlay').hidden=true;for(const child of $('game').children)child.inert=false;$('world').removeAttribute('aria-hidden');canvas.focus({preventScroll:true});last=performance.now();if(game.phase==='failed')showFailure();else if(game.phase==='won')showVictory();}
 const buttons='<div class="modal-actions"><button class="primary" data-action="close">Back to the house</button></div>';
-function intro(){openModal('intro',`<div class="overline">AN AFTER HOURS ARCADE ORIGINAL</div><svg class="big-paw" viewBox="0 0 40 40" style="margin-top:20px" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8"/><ellipse cx="8" cy="18" rx="4" ry="6"/><ellipse cx="16" cy="10" rx="4" ry="6"/><ellipse cx="26" cy="11" rx="4" ry="6"/><ellipse cx="33" cy="20" rx="4" ry="6"/></svg><h2 id="modal-title" class="intro-title">Cat Lady<span style="color:var(--gold)">.</span></h2><p class="subtitle">A little room for hope.</p><p>The house filled up slowly. Then one day, there was no way out. But somewhere behind the forgotten things, a small voice is asking for you.</p><p>Find the cats. Bring them home. Clear a little space for both of you.</p><div class="modal-actions"><button class="primary" data-action="start">${hasSave?'Continue your story':'Make a little room'}</button><button class="secondary" data-action="help">How to play</button><a class="secondary" href="../../index.html">Return to arcade</a></div><p class="hint">Three rooms to explore. Nine little lives to find.<br>Click to walk, or use WASD. Your story saves in this browser.</p>`);}
-function showHelp(){openModal('help',`<div class="overline">A FEW SMALL THINGS</div><h2 id="modal-title">Finding your feet.</h2><dl class="instruction-list"><dt><kbd>W A S D</kbd></dt><dd>Move in screen directions. Arrow keys work too.</dd><dt>Click / tap</dt><dd>Walk to a visible floor tile. Click a cat or doorway to approach and interact.</dd><dt><kbd>E</kbd></dt><dd>Rescue, pet, collect food, or open a door. Hold near loose piles to clear them.</dd><dt><kbd>F</kbd></dt><dd>Feed a nearby cat to restore hunger. Carry up to four tins.</dd><dt><kbd>Q</kbd></dt><dd>Listen for the nearest cat. Its location appears on your map.</dd><dt><kbd>M</kbd> <kbd>J</kbd></dt><dd>Open the map or your cat journal.</dd><dt><kbd>Esc</kbd></dt><dd>Pause. Hunger also pauses at home and when this tab is hidden.</dd></dl><p>Carry two cats at a time. Follow the mint trail to the entrance and press E to bring them home. Rescue all three in a wing to open the next one.</p><p class="hint">Loose piles have a gold strip on top. Tall furniture stays put. If a cat runs out of time, retry the wing; cats already home stay safe.</p><div class="modal-actions"><button class="primary" data-action="${started?'close':'intro'}">Got it</button></div>`);}
+function intro(){openModal('intro',`<div class="overline">AN AFTER HOURS ARCADE ORIGINAL</div><svg class="big-paw" viewBox="0 0 40 40" style="margin-top:20px" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8"/><ellipse cx="8" cy="18" rx="4" ry="6"/><ellipse cx="16" cy="10" rx="4" ry="6"/><ellipse cx="26" cy="11" rx="4" ry="6"/><ellipse cx="33" cy="20" rx="4" ry="6"/></svg><h2 id="modal-title" class="intro-title">Cat Lady<span style="color:var(--gold)">.</span></h2><p class="subtitle">A little room for hope.</p><p>The house filled up slowly. Then one day, there was no way out. But somewhere behind the forgotten things, a small voice is asking for you.</p><p>Find the cats. Bring them home. Clear a little space for both of you.</p><div class="modal-actions"><button class="primary" data-action="start">${hasSave?'Continue your story':'Make a little room'}</button><button class="secondary" data-action="help">How to play</button><button class="secondary" data-action="fullscreen">Fullscreen</button><a class="secondary" href="../../index.html">Return to arcade</a></div><p class="hint">Three rooms to explore. Nine little lives to find.<br>Touch and drag to move. Tap nearby prompts. Your story saves in this browser.</p>`);}
+function showHelp(){openModal('help',`<div class="overline">A FEW SMALL THINGS</div><h2 id="modal-title">A house in your hands.</h2><dl class="instruction-list"><dt>Move</dt><dd>Touch the playfield and drag. A floating joystick appears under your thumb. Drag farther to move faster; release to stop.</dd><dt>Interact</dt><dd>Approach a cat, pile, tin, or doorway. Tap the action that pops up. Hold Clear path to keep pulling a loose pile.</dd><dt>Feed</dt><dd>Leave food appears beside a nearby cat. One tin restores hunger and buys more time.</dd><dt>Listen</dt><dd>Follow a meow and mark the nearest cat on your map.</dd><dt>Map / Cats</dt><dd>Open the house map or your cat journal. These pop-ups pause hunger.</dd><dt>Fullscreen</dt><dd>Use the top button or menu to enter or leave fullscreen where your browser supports it.</dd></dl><p>Carry two cats at a time. Follow the mint trail to the entrance and tap Bring them home. Rescue all three in a wing to open the next one.</p><p class="hint">Use one thumb to move and the other to tap prompts. Loose piles have a gold strip on top. If a cat runs out of time, retry the wing; cats already home stay safe.</p><div class="modal-actions"><button class="primary" data-action="${started?'close':'intro'}">Got it</button></div>`);}
 function showWings(){openModal('wings',`<div class="overline">BEYOND THIS LITTLE CORNER</div><h2 id="modal-title">The rest of the house.</h2><p>There is more than clutter on the other side.<br>Take a breath. Take some food.</p><div class="chapter-list">${WINGS.map((wing,i)=>{const safe=game.rooms[i].cats.filter(c=>c.status==='safe').length;return `<button class="chapter-card" data-wing="${i}" ${i>game.unlocked?'disabled':''}><span class="number">${String(i+1).padStart(2,'0')}</span><span><strong>${wing.name}</strong><small>${i>game.unlocked?'Bring everyone home from the previous wing.':`${safe} / 3 cats home · ${wing.size} × ${wing.size} tiles`}</small></span><span class="chapter-state">${i>game.unlocked?'LOCKED':safe===3?'SAFE':'EXPLORE'}</span></button>`;}).join('')}</div>${buttons}`);}
-function showPause(){openModal('pause',`<div class="overline">THE HOUSE CAN WAIT</div><h2 id="modal-title">A moment to breathe.</h2><p>Your cats are right where you left them. Time stands still while this menu is open.</p><div class="modal-actions"><button class="primary" data-action="close">Keep going</button><button class="secondary" data-action="help">How to play</button>${game.scene!=='home'?'<button class="secondary" data-action="retry-confirm">Retry this wing</button>':''}<button class="secondary" data-action="new-confirm">Start a new story</button><a class="secondary" href="../../index.html">Return to arcade</a></div><p class="save-note">${saveAvailable?'Progress is saved automatically on this browser.':'Browser saving is unavailable. Progress lasts for this tab.'}</p>`);save();}
+function showPause(){openModal('pause',`<div class="overline">THE HOUSE CAN WAIT</div><h2 id="modal-title">A moment to breathe.</h2><p>Your cats are right where you left them. Time stands still while this menu is open.</p><div class="modal-actions"><button class="primary" data-action="close">Keep going</button><button class="secondary" data-action="help">How to play</button><button class="secondary" data-action="fullscreen">${fullscreen?.isActive()?'Exit fullscreen':'Fullscreen'}</button><button class="secondary" data-action="sound">Sound: ${sound?'on':'off'}</button>${game.scene!=='home'?'<button class="secondary" data-action="retry-confirm">Retry this wing</button>':''}<button class="secondary" data-action="new-confirm">Start a new story</button><a class="secondary" href="../../index.html">Return to arcade</a></div><p class="save-note">${saveAvailable?'Progress is saved automatically on this browser.':'Browser saving is unavailable. Progress lasts for this tab.'}</p>`);save();}
 function showJournal(){openModal('journal',`<div class="overline">THE ONES WHO MAKE A HOUSE A HOME</div><h2 id="modal-title">Your little family.</h2><p>${game.safe.length} of 9 cats safe. ${game.safe.length?'Every purr makes this place feel different.':'An empty page. Not for long.'}</p><div class="cat-grid">${CATS.map((cat,id)=>{const state=game.rooms[Math.floor(id/3)].cats[id%3],known=state.discovered||state.status!=='waiting';return `<div class="cat-card"><canvas width="60" height="50" data-cat="${id}" data-known="${known}"></canvas><strong>${known?cat.name:'???'}</strong><small>${state.status==='safe'?'Safe at home':state.status==='carried'?'In your arms':known?'Waiting for you':'Somewhere in the house'}</small>${state.status==='safe'&&game.scene==='home'?`<button data-pet="${id}" aria-label="Pet ${cat.name}">Pet ${cat.name}</button>`:''}</div>`;}).join('')}</div><p class="hint" id="journal-note">${game.scene==='home'?'You can pet a rescued cat here, or walk up to them in the sanctuary.':'Bring your passengers back to the sanctuary to keep them safe.'}</p>${buttons}`);for(const el of $('modal').querySelectorAll('[data-cat]')){const c=el.getContext('2d');c.imageSmoothingEnabled=false;if(el.dataset.known==='true')catSprite(c,30,43,Number(el.dataset.cat),0,1.4);else{c.globalAlpha=.25;catSprite(c,30,43,4,0,1.4);}}}
 function showFailure(){openModal('failed',`<div class="overline">SOME DAYS ARE HARDER</div><h2 id="modal-title">A meow went quiet.</h2><p>${game.message||'A cat ran out of time.'} The house is a maze, and you are still learning its paths.</p><p>Try this wing again with full food and fresh hunger timers. Everyone already in your sanctuary stays safe.</p><div class="modal-actions"><button class="primary" data-action="retry">Try this wing again</button><button class="secondary" data-action="help">Rescue tips</button></div>`);save();}
 function showVictory(){openModal('won',`<div class="overline">NINE SMALL REASONS TO KEEP GOING</div><div class="ending-number">9 / 9</div><h2 id="modal-title">Everyone is home.</h2><p>The house is still full of things. But this little corner is full of life. Miso, Button, Clover, Pickle, Fig, Peaches, Mochi, Cricket, and Juniper are safe because of you.</p><p>This is only the first chapter. For now, there are nine cats who would very much like a scratch behind the ears.</p><div class="modal-actions"><button class="primary" data-action="stay">Stay with your cats</button><button class="secondary" data-action="new-confirm">Play again</button></div>`);save();}
-$('modal').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;if(button.dataset.wing!==undefined){enterWing(game,Number(button.dataset.wing));closeModal();save();return;}if(button.dataset.pet!==undefined){const id=Number(button.dataset.pet);petCat(game,id);$('journal-note').textContent=CATS[id].pet;save();return;}switch(button.dataset.action){case'intro':intro();break;case'start':started=true;closeModal();if(!hasSave)say(game,'This corner is safe. Walk to the green doorway, or choose Explore the house.');break;case'close':closeModal();break;case'help':showHelp();break;case'stay':game.phase='playing';closeModal();save();break;case'retry':retryWing(game);closeModal();save();break;case'new-confirm':openModal('confirm',`<div class="overline">A FRESH PAGE</div><h2 id="modal-title">Begin again?</h2><p>This replaces your saved story, including rescued cats. Your current story will be lost.</p><div class="modal-actions"><button class="secondary" data-action="pause">Keep this story</button><button class="primary" data-action="new">Start a new story</button></div>`);break;case'retry-confirm':openModal('confirm',`<h2 id="modal-title">Try this wing again?</h2><p>Waiting cats get full hunger and clutter returns. Cats in your arms return to their hiding places; cats already home stay safe.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep going</button><button class="primary" data-action="retry">Retry this wing</button></div>`);break;case'pause':showPause();break;case'new':game=createGame();lastEvent=0;hasSave=false;started=true;closeModal();save();break;}});
-function action(){if(modalType)return;const oldScene=game.scene,result=interact(game);if(result?.type==='wings')showWings();if(oldScene!==game.scene){route=[];renderer.target=null;}save();}
-$('context').onclick=action;$('touch-interact').onclick=action;$('pause').onclick=()=>started?showPause():intro();$('help').onclick=showHelp;$('journal-button').onclick=showJournal;$('listen').onclick=()=>{if(!modalType){listen(game);save();}};$('feed').onclick=()=>{if(!modalType){feedCat(game);save();}};
-function toggleMap(){$('minimap-panel').hidden=!$('minimap-panel').hidden;renderer.minimap($('minimap'),game);}
-$('map-button').onclick=toggleMap;$('map-close').onclick=()=>{$('minimap-panel').hidden=true;};
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'SOUND ON':'SOUND OFF';$('sound').setAttribute('aria-label',sound?'Mute sound':'Enable sound');tone(523,.2);};
-const explore=document.createElement('button');explore.id='explore';explore.className='explore-button';explore.textContent='Explore the house';explore.onclick=showWings;$('objective').querySelector('div').append(explore);
-const movement={w:[-1,-1],ArrowUp:[-1,-1],s:[1,1],ArrowDown:[1,1],a:[-1,1],ArrowLeft:[-1,1],d:[1,-1],ArrowRight:[1,-1]};
-window.addEventListener('keydown',event=>{if(modalType){if(event.key==='Tab'){const options=[...$('modal').querySelectorAll('button:not(:disabled),a')];if(!options.length)return;const i=options.indexOf(document.activeElement),next=event.shiftKey?(i<=0?options.length-1:i-1):(i+1)%options.length;event.preventDefault();options[next].focus();}if(event.key==='Escape'&&started&&!['failed','won'].includes(modalType)){event.preventDefault();closeModal();}return;}
- const k=event.key.length===1?event.key.toLowerCase():event.key;if(k in movement){if(event.target instanceof HTMLButtonElement&&event.key===' ' )return;event.preventDefault();keys.add(k);route=[];renderer.target=null;}else if(['e','f','q','m','j','Escape','?'].includes(k)){event.preventDefault();if(event.repeat)return;switch(k){case'e':keys.add('e');action();heldAction=.3;break;case'f':feedCat(game);save();break;case'q':listen(game);save();break;case'm':toggleMap();break;case'j':showJournal();break;case'Escape':showPause();break;case'?':showHelp();break;}}});
-window.addEventListener('keyup',event=>keys.delete(event.key.length===1?event.key.toLowerCase():event.key));
-window.addEventListener('blur',()=>{keys.clear();if(started&&!modalType)showPause();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();save();if(started&&!modalType)showPause();}last=performance.now();});
-window.addEventListener('pagehide',save);window.addEventListener('resize',()=>renderer.resize());
-for(const button of document.querySelectorAll('[data-move]')){const mapping={up:'w',down:'s',left:'a',right:'d'},k=mapping[button.dataset.move];button.addEventListener('pointerdown',event=>{event.preventDefault();button.setPointerCapture(event.pointerId);keys.add(k);route=[];});for(const type of['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,()=>keys.delete(k));}
-canvas.addEventListener('pointerdown',event=>{if(modalType)return;canvas.focus({preventScroll:true});const bounds=canvas.getBoundingClientRect(),p=renderer.toWorld(event.clientX-bounds.left,event.clientY-bounds.top),x=Math.floor(p.x),y=Math.floor(p.y),room=currentRoom(game);if(game.scene!=='home'&&!room.revealed.includes(key(x,y)))return;const target={x:x+.5,y:y+.5};let path=walkable(room,x,y)?pathfind(room,game.player,target):null;pendingAction=tileAt(room,x,y)==='D'||tileAt(room,x,y)==='S'||room.cats.some(c=>c.status==='waiting'&&Math.floor(c.x)===x&&Math.floor(c.y)===y)||room.food.some(f=>!f.taken&&Math.floor(f.x)===x&&Math.floor(f.y)===y);
- if(tileAt(room,x,y)==='J'){const paths=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>walkable(room,x+dx,y+dy)).map(([dx,dy])=>pathfind(room,game.player,{x:x+dx,y:y+dy})).filter(Boolean).sort((a,b)=>a.length-b.length);path=paths[0]||null;pendingAction=true;}
- if(path){route=path;renderer.target=route.at(-1)||target;if(!route.length&&pendingAction)action();}else if(tileAt(room,x,y)!=='#')say(game,'A pile blocks that route. Walk closer and hold E to clear it.');});
-function updateUI(){const home=game.scene==='home',room=currentRoom(game),wing=WINGS[game.scene];$('chapter').textContent=home?'A CORNER OF YOUR OWN':wing.label;$('room-name').textContent=home?'The sanctuary':wing.name;$('room-description').textContent=home?'A little less clutter. A little more hope.':wing.subtitle;$('rescued').textContent=game.safe.length;$('rescue-progress').style.width=`${game.safe.length/9*100}%`;$('food').textContent=`${game.food} ${game.food===1?'tin':'tins'}`;$('carrying').innerHTML=`${game.carrying.length?game.carrying.map(id=>CATS[id].name).join(' & '):'No passengers yet'} <small>${game.carrying.length} / 2</small>`;
- const waiting=room.cats.filter(c=>c.status==='waiting'),lowest=waiting.reduce((a,c)=>Math.min(a,c.hunger),100);$('room-status').textContent=home?'Safe here. Take your time.':waiting.length?`${waiting.length} ${waiting.length===1?'cat still needs':'cats still need'} you · ${Math.ceil(lowest/wing.decay/60)} min of food left`:'Everyone found. Bring them home.';
- $('objective-text').textContent=home?game.safe.length===9?'Nine full bowls. Nine second chances.':game.safe.length?'Your little family is growing. Others are still waiting.':'Explore the house. Someone is waiting.':game.carrying.length===2?'Your arms are full. Follow the mint trail home.':waiting.length?'Follow the meows. Clear a path. Leave no one behind.':game.carrying.length?'Return to the entrance. Your cats need a home.':'This wing is safe. Return home for the next one.';explore.hidden=!home;
- const context=contextAction(game);$('context').hidden=!context||!!modalType;$('context-label').textContent=context?.label||'';
- const visible=waiting.filter(c=>c.discovered).sort((a,b)=>a.hunger-b.hunger)[0];$('cat-alert').hidden=!visible;if(visible){$('cat-alert-name').textContent=`${CATS[visible.id].name} is waiting`;$('cat-hunger').style.width=`${visible.hunger}%`;$('cat-hunger').style.background=visible.hunger<30?'#e89583':'#efc581';$('cat-alert-condition').textContent=visible.hunger<30?'Urgent':visible.hunger<60?'Hungry':'Holding on';}
- if(!$('minimap-panel').hidden)renderer.minimap($('minimap'),game);
+$('modal').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;if(button.dataset.wing!==undefined){enterWing(game,Number(button.dataset.wing));closeModal();save();return;}if(button.dataset.pet!==undefined){const id=Number(button.dataset.pet);petCat(game,id);$('journal-note').textContent=CATS[id].pet;save();return;}switch(button.dataset.action){case'fullscreen':resetInput();fullscreen.toggle();break;case'sound':sound=!sound;button.textContent=`Sound: ${sound?'on':'off'}`;tone(523,.2);break;case'intro':intro();break;case'start':started=true;closeModal();if(!hasSave)say(game,'Touch and drag to move. Tap Explore the house when you are ready.');break;case'close':closeModal();break;case'help':showHelp();break;case'stay':game.phase='playing';closeModal();save();break;case'retry':retryWing(game);closeModal();save();break;case'new-confirm':openModal('confirm',`<div class="overline">A FRESH PAGE</div><h2 id="modal-title">Begin again?</h2><p>This replaces your saved story, including rescued cats. Your current story will be lost.</p><div class="modal-actions"><button class="secondary" data-action="pause">Keep this story</button><button class="primary" data-action="new">Start a new story</button></div>`);break;case'retry-confirm':openModal('confirm',`<h2 id="modal-title">Try this wing again?</h2><p>Waiting cats get full hunger and clutter returns. Cats in your arms return to their hiding places; cats already home stay safe.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep going</button><button class="primary" data-action="retry">Retry this wing</button></div>`);break;case'pause':showPause();break;case'new':game=createGame();lastEvent=0;hasSave=false;started=true;closeModal();save();break;}});
+function action() {
+  if (modalType) return;
+  const oldScene = game.scene, result = interact(game);
+  if (result?.type === 'wings') showWings();
+  if (oldScene !== game.scene) resetInput();
+  save(); updateUI();
 }
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;let moving=false;if(!modalType&&started&&!document.hidden){let dx=0,dy=0;for(const k of keys){if(movement[k]){dx+=movement[k][0];dy+=movement[k][1];}}if(dx||dy){movePlayer(game,dx,dy,dt);moving=true;}else if(route.length){const target=route[0],d=distance(game.player,target);if(d<.09){game.player.x=target.x;game.player.y=target.y;route.shift();if(!route.length){renderer.target=null;if(pendingAction){pendingAction=false;action();}}}else{movePlayer(game,target.x-game.player.x,target.y-game.player.y,Math.min(dt,d/2.65));moving=true;}}if(keys.has('e')){heldAction-=dt;if(heldAction<=0&&contextAction(game)?.type==='clear'){action();heldAction=.34;}}tick(game,dt);if(game.phase==='failed')showFailure();else if(game.phase==='won')showVictory();saveClock+=dt;if(saveClock>3){saveClock=0;save();}}
- if(game.event!==lastEvent){lastEvent=game.event;$('toast').textContent=game.message;$('toast').classList.add('show');toastTimer=5;renderer.effect(game,game.eventType);chime(game.eventType);if(game.eventType==='home'||game.eventType==='door')route=[];}
- if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show');}uiClock+=dt;if(uiClock>.12){uiClock=0;updateUI();}renderer.render(game,dt,moving);requestAnimationFrame(frame);}
-intro();updateUI();requestAnimationFrame(frame);
+$('context').onclick = () => {
+  if (suppressClick) { suppressClick = false; return; }
+  action();
+};
+$('context').addEventListener('pointerdown', event => {
+  const current = contextAction(game);
+  if (modalType || event.button !== 0 || hold || current?.type !== 'clear') return;
+  hold = { id: event.pointerId, x: current.x, y: current.y, time: .35, repeated: false };
+  $('context').setPointerCapture(event.pointerId);
+  $('context').classList.add('holding');
+});
+function endHold(event) {
+  if (!hold || event.pointerId !== hold.id) return;
+  suppressClick = event.type === 'pointerup' && hold.repeated;
+  const id = hold.id; hold = null;
+  $('context').classList.remove('holding');
+  if ($('context').hasPointerCapture(id)) $('context').releasePointerCapture(id);
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) $('context').addEventListener(type, endHold);
+$('pause').onclick = () => started ? showPause() : intro();
+$('journal-button').onclick = showJournal;
+$('listen').onclick = () => { if (!modalType) { listen(game); save(); } };
+$('feed').onclick = () => { if (!modalType) { feedCat(game); save(); updateUI(); } };
+function showMap() {
+  openModal('map', `<div class="overline">HOUSE NOTES</div><h2 id="modal-title">One step at a time.</h2><canvas id="minimap" width="320" height="320" aria-label="Map: pink is you, mint is home, gold is a cat, brown is loose clutter."></canvas><p class="map-key"><span>● You</span><span>● Home</span><span>● Cat</span></p><p class="hint">Listen to mark the nearest cat. Unexplored paths stay hidden.</p>${buttons}`);
+  renderer.minimap($('minimap'), game);
+}
+$('map-button').onclick = showMap;
+const explore = document.createElement('button');
+explore.id = 'explore'; explore.className = 'explore-button'; explore.textContent = 'Explore the house'; explore.onclick = showWings;
+$('objective').querySelector('div').append(explore);
+joystick = createFloatingJoystick({
+  surface: canvas, container: $('game'), base: $('joystick'), thumb: $('joystick-thumb'),
+  canStart: () => started && !modalType && game.phase === 'playing',
+  onStart: () => { hasMoved = true; $('move-hint').hidden = true; },
+});
+fullscreen = createFullscreenControl({
+  element: $('game'), document,
+  onChange: active => {
+    $('fullscreen').setAttribute('aria-pressed', String(active));
+    $('fullscreen').setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen');
+    $('fullscreen').querySelector('.fullscreen-label').textContent = active ? 'Exit full' : 'Fullscreen';
+    for (const button of $('modal').querySelectorAll('[data-action="fullscreen"]')) button.textContent = active ? 'Exit fullscreen' : 'Fullscreen';
+    resetInput(); requestAnimationFrame(() => renderer.resize());
+  },
+  onUnavailable: message => say(game, message),
+});
+$('fullscreen').onclick = () => { resetInput(); fullscreen.toggle(); };
+// Menus remain keyboard-accessible; movement uses the mobile controls on every screen.
+window.addEventListener('keydown', event => {
+  if (modalType && event.key === 'Tab') {
+    const options = [...$('modal').querySelectorAll('button:not(:disabled),a')];
+    if (!options.length) return;
+    const i = options.indexOf(document.activeElement);
+    const next = event.shiftKey ? (i <= 0 ? options.length - 1 : i - 1) : (i + 1) % options.length;
+    event.preventDefault(); options[next].focus();
+  }
+  if (event.key === 'Escape' && started) {
+    if (modalType && !['failed', 'won'].includes(modalType)) { event.preventDefault(); closeModal(); }
+    else if (!modalType && !fullscreen.isActive()) { event.preventDefault(); showPause(); }
+  }
+});
+window.addEventListener('blur', () => { resetInput(); if (started && !modalType) showPause(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { resetInput(); save(); if (started && !modalType) showPause(); }
+  last = performance.now();
+});
+window.addEventListener('pagehide', save);
+function resizeGame() { resetInput(); renderer.resize(); }
+window.addEventListener('resize', resizeGame);
+window.addEventListener('orientationchange', resizeGame);
+window.visualViewport?.addEventListener('resize', resizeGame);
+
+function updatePrompt() {
+  const current = contextAction(game), cat = nearCat(game, 2), visible = !!(current || cat) && !modalType;
+  $('action-prompt').hidden = !visible;
+  $('game').classList.toggle('has-prompt', visible);
+  $('move-hint').hidden = hasMoved || !!modalType;
+  if (!visible) return;
+  let title = '', detail = '', label = current?.label || '', kind = 'NEARBY';
+  switch (current?.type) {
+    case 'rescue':
+      title = CATS[current.id].name; kind = 'A LITTLE LIFE';
+      detail = game.carrying.length < 2 ? 'A place in your arms. A way back home.' : 'Your arms are full. Leave some food, then bring your passengers home.';
+      label = 'Rescue'; break;
+    case 'clear':
+      title = 'A loose pile'; detail = `${current.label.split(' · ')[1]} left. Hold to keep pulling.`;
+      label = 'Clear path'; kind = 'MAKE A LITTLE ROOM'; break;
+    case 'home':
+      title = 'The sanctuary'; detail = game.carrying.length ? 'Full bowls and a safe corner are waiting.' : 'Take a breath and refill your food bag.';
+      label = game.carrying.length ? 'Bring them home' : 'Go home'; break;
+    case 'wings': title = 'Beyond this corner'; detail = 'Someone in the house is waiting for you.'; label = 'Explore'; break;
+    case 'food': title = 'A few spare tins'; detail = 'Save them for someone who needs more time.'; label = 'Collect food'; break;
+    case 'restock': title = 'The food shelf'; detail = 'Fill your bag before heading back out.'; label = 'Refill bag'; break;
+    case 'pet': title = CATS[current.id].name; detail = CATS[current.id].trait; label = `Pet ${title}`; kind = 'SAFE AT HOME'; break;
+    default: if (cat) { title = CATS[cat.id].name; detail = 'You are close enough to leave a little food.'; kind = 'A LITTLE LIFE'; }
+  }
+  $('prompt-title').textContent = title; $('prompt-detail').textContent = detail; $('prompt-kind').textContent = kind;
+  $('context').hidden = !current; $('context-label').textContent = label;
+  $('context').disabled = current?.type === 'rescue' && game.carrying.length >= 2 || current?.type === 'food' && game.food >= 4;
+  $('feed').hidden = !cat; $('feed').disabled = !game.food || cat?.hunger > 95;
+  $('feed').textContent = cat?.hunger > 95 ? 'Well fed' : `Leave food (${game.food})`;
+}
+function updateUI() {
+  const home = game.scene === 'home', room = currentRoom(game), wing = WINGS[game.scene];
+  $('chapter').textContent = home ? 'A CORNER OF YOUR OWN' : wing.label;
+  $('room-name').textContent = home ? 'The sanctuary' : wing.name;
+  $('room-description').textContent = home ? 'A little less clutter. A little more hope.' : wing.subtitle;
+  $('rescued').textContent = game.safe.length;
+  $('rescue-progress').style.width = `${game.safe.length / 9 * 100}%`;
+  $('food').textContent = `${game.food} ${game.food === 1 ? 'tin' : 'tins'}`;
+  $('carrying').innerHTML = `${game.carrying.length ? game.carrying.map(id => CATS[id].name).join(' & ') : 'No passengers'} <small>${game.carrying.length} / 2</small>`;
+  const waiting = room.cats.filter(c => c.status === 'waiting'), lowest = waiting.reduce((a, c) => Math.min(a, c.hunger), 100);
+  $('room-status').textContent = home ? 'Safe here. Take your time.' : waiting.length ? `${waiting.length} waiting · ${Math.ceil(lowest / wing.decay / 60)} min of food left` : 'Everyone found. Bring them home.';
+  $('objective-text').textContent = home ? game.safe.length === 9 ? 'Nine full bowls. Nine second chances.' : game.safe.length ? 'Your little family is growing.' : 'Someone is waiting.' : game.carrying.length === 2 ? 'Your arms are full. Follow the mint trail home.' : waiting.length ? 'Follow the meows. Leave no one behind.' : game.carrying.length ? 'Return to the entrance with your cats.' : 'This wing is safe. Return home.';
+  explore.hidden = !home;
+  updatePrompt();
+  const visible = waiting.filter(c => c.discovered).sort((a, b) => a.hunger - b.hunger)[0];
+  $('cat-alert').hidden = !visible;
+  if (visible) {
+    $('cat-alert-name').textContent = `${CATS[visible.id].name} is waiting`;
+    $('cat-hunger').style.width = `${visible.hunger}%`;
+    $('cat-hunger').style.background = visible.hunger < 30 ? '#e89583' : '#efc581';
+    $('cat-alert-condition').textContent = visible.hunger < 30 ? 'Urgent' : visible.hunger < 60 ? 'Hungry' : 'Holding on';
+  }
+  if (modalType === 'map') renderer.minimap($('minimap'), game);
+}
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  let moving = false;
+  if (!modalType && started && !document.hidden) {
+    const input = joystick.read(), strength = Math.min(1, Math.hypot(input.x, input.y));
+    if (strength) { movePlayer(game, input.x + input.y, input.y - input.x, dt * strength); moving = true; }
+    if (hold) {
+      const current = contextAction(game);
+      if (current?.type !== 'clear' || current.x !== hold.x || current.y !== hold.y) hold.time = Infinity;
+      else { hold.time -= dt; if (hold.time <= 0) { hold.repeated = true; hold.time = .34; action(); } }
+    }
+    tick(game, dt);
+    if (game.phase === 'failed') showFailure(); else if (game.phase === 'won') showVictory();
+    saveClock += dt; if (saveClock > 3) { saveClock = 0; save(); }
+  }
+  if (game.event !== lastEvent) {
+    lastEvent = game.event; $('toast').textContent = game.message; $('toast').classList.add('show'); toastTimer = 5;
+    renderer.effect(game, game.eventType); chime(game.eventType);
+  }
+  if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) $('toast').classList.remove('show'); }
+  uiClock += dt; if (uiClock > .12) { uiClock = 0; updateUI(); }
+  renderer.render(game, dt, moving); requestAnimationFrame(frame);
+}
+intro(); updateUI(); requestAnimationFrame(frame);
 
 </script>
 </body></html>

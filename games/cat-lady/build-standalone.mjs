@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const read = name => fs.readFile(new URL(name, import.meta.url), 'utf8');
 const [html, css, ...modules] = await Promise.all([
   read('index.html'), read('style.css'),
-  read('src/engine.js'), read('src/renderer.js'), read('src/game.js'),
+  read('src/engine.js'), read('src/renderer.js'), read('src/mobile-controls.js'), read('src/game.js'),
 ]);
 const script = modules.map(source => source
   .replace(/^import .* from .*;\r?\n/gm, '')

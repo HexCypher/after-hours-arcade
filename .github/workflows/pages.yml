@@ -27,7 +27,7 @@ jobs:
           node-version: 24
       - name: Check games and arcade links
         run: |
-          node --test games/cat-lady/tests/engine.test.mjs
+          node --test games/cat-lady/tests/*.test.mjs
           node scripts/verify-arcade.mjs
       - uses: actions/configure-pages@v5
       - name: Stage static files

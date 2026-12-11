@@ -23,16 +23,17 @@ function clutter(c,x,y,variant,clearable=false){shadow(c,x+.5,y+.5,24,9);const h
 function label(c,x,y,text,color='#b9ddbc'){c.font='9px Trebuchet MS';c.textAlign='center';const w=c.measureText(text).width+16;rect(c,x-w/2,y-11,w,18,'#142126e8');c.strokeStyle='#a5bda337';c.lineWidth=.7;c.strokeRect(x-w/2,y-11,w,18);c.fillStyle=color;c.fillText(text,x,y+1);}
 export class Renderer{
  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.camera={x:0,y:0};this.scene=null;this.time=0;this.effects=[];this.target=null;this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;this.resize();}
- resize(){this.width=this.canvas.clientWidth;this.height=this.canvas.clientHeight;this.dpr=Math.min(devicePixelRatio||1,2);this.canvas.width=Math.round(this.width*this.dpr);this.canvas.height=Math.round(this.height*this.dpr);this.ctx.imageSmoothingEnabled=false;}
- toScreen(x,y,z=0){const p=project(x,y,z);return{x:this.width/2+(p.x-this.camera.x)*this.zoom,y:this.height*.54+(p.y-this.camera.y)*this.zoom};}
- toWorld(x,y){const sx=(x-this.width/2)/this.zoom+this.camera.x,sy=(y-this.height*.54)/this.zoom+this.camera.y;return{x:(sx/32+sy/16)/2,y:(sy/16-sx/32)/2};}
+ resize(){this.width=this.canvas.clientWidth;this.height=this.canvas.clientHeight;this.screenY=this.width<600&&this.height<700?this.height*.45:this.height*.54;this.dpr=Math.min(devicePixelRatio||1,2);this.canvas.width=Math.round(this.width*this.dpr);this.canvas.height=Math.round(this.height*this.dpr);this.ctx.imageSmoothingEnabled=false;}
+ toScreen(x,y,z=0){const p=project(x,y,z);return{x:this.width/2+(p.x-this.camera.x)*this.zoom,y:this.screenY+(p.y-this.camera.y)*this.zoom};}
+ toWorld(x,y){const sx=(x-this.width/2)/this.zoom+this.camera.x,sy=(y-this.screenY)/this.zoom+this.camera.y;return{x:(sx/32+sy/16)/2,y:(sy/16-sx/32)/2};}
  effect(game,type){this.effects.push({x:game.player.x,y:game.player.y,type,life:1.8});}
  render(game,dt,moving=false){this.time+=this.reduced?0:dt;const c=this.ctx,home=game.scene==='home',room=currentRoom(game),n=room.size;
-  this.zoom=home?Math.min(1.6,Math.max(.53,Math.min(this.width/880,(this.height-200)/430))):this.width<600?1.18:1.65;
-  const goal=home?project(5.5,5.1,14):project(game.player.x,game.player.y,15);if(this.scene!==game.scene){this.camera={...goal};this.scene=game.scene;this.effects=[];}this.camera.x+=(goal.x-this.camera.x)*Math.min(1,dt*7);this.camera.y+=(goal.y-this.camera.y)*Math.min(1,dt*7);
+  const compact=this.width<700||this.height<500;
+  this.zoom=compact?(this.height<500?1.1:1.25):home?Math.min(1.6,Math.max(.53,Math.min(this.width/880,(this.height-200)/430))):1.65;
+  const goal=home&&!compact?project(5.5,5.1,14):project(game.player.x,game.player.y,15);if(this.scene!==game.scene){this.camera={...goal};this.scene=game.scene;this.effects=[];}this.camera.x+=(goal.x-this.camera.x)*Math.min(1,dt*7);this.camera.y+=(goal.y-this.camera.y)*Math.min(1,dt*7);
   c.setTransform(this.dpr,0,0,this.dpr,0,0);c.fillStyle='#171f27';c.fillRect(0,0,this.width,this.height);
   const glow=c.createRadialGradient(this.width*.5,this.height*.52,50,this.width*.5,this.height*.52,this.width*.7);glow.addColorStop(0,home?'#354441':'#2b343a');glow.addColorStop(1,'#141b24');c.fillStyle=glow;c.fillRect(0,0,this.width,this.height);
-  c.save();c.translate(this.width/2,this.height*.54);c.scale(this.zoom,this.zoom);c.translate(-this.camera.x,-this.camera.y);
+  c.save();c.translate(this.width/2,this.screenY);c.scale(this.zoom,this.zoom);c.translate(-this.camera.x,-this.camera.y);
   const visible=new Set(room.revealed);box(c,0,0,n,n,13,['#665d4f','#343b3a','#424a43'],-13);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const seen=home||visible.has(key(x,y)),h=hash(x,y);let color=home?(h>.5?'#99866a':'#8e7d64'):game.scene===1?((x+y)%2?'#7d8473':'#929382'):game.scene===2?(h>.5?'#8d796a':'#806c60'):(h>.5?'#988576':'#8b786b');if(!seen)color='#414a48';diamond(c,x,y,1,1,0,color,'#292b282e');if(seen){diamond(c,x+.02,y+.5,.96,.012,.2,'#453d3333');diamond(c,x+.25,y+.08,.4,.015,.3,'#e2cfad18');}}
   if(home)this.homeFloor(c,game);

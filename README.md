@@ -55,12 +55,12 @@ To refresh the port, run `npm run check` and `npm run build` in the Vesper repos
 
 The Cat Lady cabinet now opens a playable 2.5D rescue adventure at `games/cat-lady/`. Explore three cluttered wings, rescue nine named cats before their food runs out, and bring them to a furnished sanctuary. You can carry two cats, feed waiting cats, find food caches, clear loose piles, follow a return trail, and pet rescued cats. Progress saves locally in this browser.
 
-Move with WASD, arrows, or click/tap. E interacts and clears piles; F feeds; Q listens; M opens the map; J opens the journal; Escape pauses. On touch devices, directional controls are also available. The sanctuary, menus, and background tabs pause hunger. Each wing starts its timer only when entered. Failed wings can be retried without losing cats already home.
+Cat Lady uses a mobile-only interface: drag the floating joystick to move, tap nearby action cards, and hold Clear path to move clutter. Listen, Map, Cats, and Menu are touch buttons. Fullscreen is available in the top bar and menu where the browser supports it. The sanctuary, menus, and background tabs pause hunger. Each wing starts its timer only when entered. Failed wings can be retried without losing cats already home.
 
 No build or dependencies are required. See [the Cat Lady README](games/cat-lady/README.md) for architecture and checks. From the arcade root, run:
 
 ```sh
-node --test games/cat-lady/tests/engine.test.mjs
+node --test games/cat-lady/tests/*.test.mjs
 node scripts/verify-arcade.mjs
 ```
 

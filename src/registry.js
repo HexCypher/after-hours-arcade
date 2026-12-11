@@ -41,7 +41,7 @@ export const games = [
     title: 'Cat Lady',
     subtitle: 'A Little Room for Hope',
     genre: '2.5D rescue adventure',
-    status: 'Playable · Prototype 0.1',
+    status: 'Playable · Mobile prototype 0.2',
     entry: './games/cat-lady/',
     thumbnail: 'games/cat-lady/preview.webp',
     theme: 'lime',
@@ -50,7 +50,7 @@ export const games = [
       description: 'Trapped in a home filled with forgotten things, navigate three isometric mazes and rescue nine hungry cats. Bring them to a cleared sanctuary, where each one has a name, a personality, and a place to belong.',
       architecture: 'A dependency-free JavaScript simulation, depth-sorted isometric Canvas renderer, and accessible HTML interface. Local autosaves preserve rescue progress.',
       technologies: ['JavaScript', 'Canvas 2D', 'Web Audio', 'HTML', 'CSS'],
-      history: ['Prototype 0.1: three wings, nine cats, hunger and feeding, clearable clutter, and an interactive sanctuary.'],
+      history: ['Prototype 0.1: three wings, nine cats, hunger and feeding, clearable clutter, and an interactive sanctuary.', 'Prototype 0.2: mobile-only controls, a floating joystick, contextual action cards, and fullscreen.'],
     },
   },
 ];
